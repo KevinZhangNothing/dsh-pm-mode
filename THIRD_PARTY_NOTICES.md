@@ -5,7 +5,7 @@
 - **上游项目**：Product-Manager-Skills — https://github.com/deanpeters/Product-Manager-Skills
 - **作者**：Dean Peters (https://github.com/deanpeters)
 - **许可证**：[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-  - 完整法律文本见本包根目录的 [LICENSE](./LICENSE)，与上游仓库 `LICENSE` 文件逐字节一致；上游附加许可与署名说明见 [上游 LICENSING.md](https://github.com/deanpeters/Product-Manager-Skills/blob/main/LICENSING.md)。
+  - 完整法律文本见本包根目录的 [LICENSE](./LICENSE)，与上游仓库 `LICENSE` 文件逐字节一致；作者对“公司内部使用允许、技能本体不可售卖、产出物归使用者”的白话说明见随包附带的 [LICENSING.md](./LICENSING.md)（与上游 [LICENSING.md](https://github.com/deanpeters/Product-Manager-Skills/blob/main/LICENSING.md) 一致）。
   - 许可要点：允许内部使用、复制、修改、再分发及用于营利性组织的内部日常工作；**修改后的技能集再分发须署名并以 CC BY-NC-SA 4.0 同协议共享**。禁止将技能本身打包出售或作为付费产品/课程交付（除非获得作者书面许可）。
 - **本包中的改编范围与改动说明**（遵循 CC BY-NC-SA 4.0 标注“已做修改”的要求）：
   - `skills/` 下 95 个技能目录复制自上游 `skills/`（保留了模板、示例、HTML 画布和 Python 辅助脚本），未包含上游 `pm-skill-creator` 与 `skill-authoring-workflow` 两个面向技能仓库作者的元工具。

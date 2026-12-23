@@ -83,7 +83,7 @@ Run `python3 scripts/validate.py` locally — when DeepSeek Harness is installed
 
 ## License (CC BY-NC-SA 4.0 — non-commercial for the skills themselves)
 
-Licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** in line with upstream (see [LICENSE](./LICENSE) and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)):
+Licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** in line with upstream (see [LICENSE](./LICENSE), plain-language permissions in [LICENSING.md](./LICENSING.md), and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)):
 - **Allowed**: personal use, internal use inside for-profit companies, copying for teammates, modifying, and redistributing adapted skill sets with attribution + CC BY-NC-SA 4.0.
 - **Not allowed without Dean Peters' written permission**: selling the skills themselves (packaging them into paid products, courses, or consulting deliverables where the skills are the deliverable).
 - **Outputs you produce** with these skills (PRDs, analyses, roadmaps, etc.) belong to you / your employer and do not trigger ShareAlike.

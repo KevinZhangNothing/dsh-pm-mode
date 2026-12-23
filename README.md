@@ -156,7 +156,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/sync-skills.py --source /path/to/Pr
 
 ## 许可证与商业使用限制（重要）
 
-上游 `skills/` 的许可为 **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)**（另见 [上游 LICENSING.md](https://github.com/deanpeters/Product-Manager-Skills/blob/main/LICENSING.md)）：
+上游 `skills/` 的许可为 **[Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/)**（白话权限说明见随包附带的 [LICENSING.md](./LICENSING.md)，可直接给法务/主管查看）：
 - ✅ **允许**：个人使用、公司内部日常使用、拷给同事、自己修改、把改编后的技能集对外分享（须署名 Dean Peters、说明改动、链接许可证并以 CC BY-NC-SA 4.0 同协议共享）。
 - ❌ **未获作者书面许可前禁止**：把技能本身打包出售，或作为付费产品、付费课程、付费训练营/付费咨询交付物售卖。
 - **使用这些技能产出的工作成果**（PRD、分析、路线图等）归你和你的雇主所有，不触发 ShareAlike。
