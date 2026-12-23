@@ -45,7 +45,7 @@ git clone https://github.com/KevinZhangNothing/dsh-pm-mode.git
 
 然后执行 `plugin_manager({ action: "install_bundle", target: "<克隆目录绝对路径>" })`。
 
-> 桌面版（Desktop）用户请用上面的 `plugin_manager` 或插件管理面板安装，不要用 `dsh plugin --profile desktop ...`（该 CLI 对桌面 profile 有拦截限制，且它只把参数转给 `pnpm`，不会帮你把 bundle 加入启用列表）。非桌面的纯 pnpm profile 若使用 `dsh plugin --profile <name> add ...`，也仍需在 profile 的 bundles 列表里启用 `dsh-pm-mode` 或改用 `plugin_manager` 安装。
+> **命令行方式（非桌面 profile 可用）**：也可以在终端执行 `dsh plugin --profile <profile-name> add https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/dsh-pm-mode.tgz`（已在隔离 profile 实测会自动把包加入 `dsh.profile.bundles`）。**桌面版（`desktop` profile）不要用 `dsh plugin --profile desktop ...`**——DSH 该 CLI 对桌面 profile 做了拦截限制，桌面版请用上面的 `plugin_manager` 或在插件管理面板安装。
 
 ### 安装后在哪里打开
 
