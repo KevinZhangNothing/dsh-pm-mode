@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "产品经理模式（PM Mode）",
+    "description": "新增「产品经理」Agent 预设：产品教练人设外壳，内嵌 101 个精选产品方法技能（改编自 deanpeters/Product-Manager-Skills，CC BY-NC-SA 4.0）。内嵌技能中 24 个支持 / 调用（覆盖 6 条 pm- 端到端流程与高频方法），其余 77 个由 AI 在后台自动串联，不占用你的斜杠菜单。"
+  }
+}

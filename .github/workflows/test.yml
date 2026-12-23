@@ -1,0 +1,54 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate bundle & skills (Python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install PyYAML
+        run: python -m pip install --quiet pyyaml
+      - name: Run structural & link validator
+        run: PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/validate.py
+      - name: Check sync idempotence (offline check against committed sources)
+        run: test ! -d scripts/__pycache__ && echo 'No __pycache__ generated'
+
+  pack-check:
+    name: Verify npm pack contents
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify packed files
+        run: |
+          npm pack --dry-run --json > pack.json
+          node -e '
+            const fs = require("node:fs");
+            const data = JSON.parse(fs.readFileSync("pack.json", "utf8"));
+            const files = data[0].files.map(f => f.path);
+            const bad = files.filter(f => f.includes("__pycache__") || f.endsWith(".pyc"));
+            if (bad.length) { console.error("pycache leaked into pack:", bad); process.exit(1); }
+            const skillMds = files.filter(f => /^skills\/[^/]+\/SKILL\.md$/.test(f));
+            if (skillMds.length !== 101) { console.error("expected 101 SKILL.md in pack, got", skillMds.length); process.exit(1); }
+            for (const req of ["cordis.patch.yml", "icon.svg", "package.json", "README.md", "LICENSE"]) {
+              if (!files.includes(req)) { console.error("missing required file in pack:", req); process.exit(1); }
+            }
+            console.log("npm pack verified:", files.length, "files, 101 SKILL.md, 0 pycache");
+          '

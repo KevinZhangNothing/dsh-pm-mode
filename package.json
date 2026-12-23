@@ -1,0 +1,71 @@
+{
+  "name": "dsh-pm-mode",
+  "version": "0.1.0",
+  "private": false,
+  "description": "Product Manager (PM) mode for DeepSeek Harness: a coaching Agent preset with 101 bundled PM skills adapted from deanpeters/Product-Manager-Skills (CC BY-NC-SA 4.0).",
+  "type": "module",
+  "icon": "./icon.svg",
+  "engines": {
+    "node": ">=22.19.0",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "exports": {
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./skills/*": "./skills/*"
+  },
+  "files": [
+    "package.json",
+    "cordis.patch.yml",
+    "locale/zh.json",
+    "locale/en.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "skills",
+    "skills.manifest.json",
+    "upstream.lock.json",
+    "scripts/sync-skills.py",
+    "scripts/curated_metadata.py",
+    "scripts/validate.py",
+    "scripts/validate-dsh.mjs"
+  ],
+  "license": "CC-BY-NC-SA-4.0",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "sync": "python3 scripts/sync-skills.py",
+    "validate": "python3 scripts/validate.py"
+  },
+  "author": "Kevin Zhang (https://github.com/KevinZhangNothing)",
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "dsh-plugin",
+    "agent-preset",
+    "product-manager",
+    "product-management",
+    "prd",
+    "roadmap",
+    "skills"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevinZhangNothing/dsh-pm-mode.git"
+  },
+  "homepage": "https://github.com/KevinZhangNothing/dsh-pm-mode#readme",
+  "bugs": {
+    "url": "https://github.com/KevinZhangNothing/dsh-pm-mode/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

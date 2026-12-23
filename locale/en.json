@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "PM mode (product manager preset)",
+    "description": "Adds a Product Manager (产品经理) agent preset: a product-coach persona shell with 101 curated skills adapted from deanpeters/Product-Manager-Skills (CC BY-NC-SA 4.0). 24 of the 101 bundled skills are user-invocable via slash commands (including 6 end-to-end pm- flows); the other 77 run in the background without cluttering the slash menu."
+  }
+}

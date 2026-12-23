@@ -1,0 +1,852 @@
+{
+  "schemaVersion": 1,
+  "totalSkills": 101,
+  "userInvocableCount": 24,
+  "modelOnlyCount": 77,
+  "userVisibleNames": [
+    "competitive-research-snapshot",
+    "discovery-interview-prep",
+    "incoming-request-advisor",
+    "lifecycle-play-advisor",
+    "now-next-later-roadmap",
+    "opportunity-solution-tree",
+    "pm-discover",
+    "pm-leadership-transition",
+    "pm-plan-roadmap",
+    "pm-prioritize",
+    "pm-skills-navigator",
+    "pm-strategy",
+    "pm-write-prd",
+    "positioning-workshop",
+    "prd-development",
+    "prioritization-advisor",
+    "problem-framing-canvas",
+    "research-synthesis",
+    "roadmap-planning",
+    "stakeholder-engagement-advisor",
+    "swot-analysis",
+    "tam-sam-som-calculator",
+    "user-story",
+    "user-story-mapping-workshop"
+  ],
+  "excludedUpstream": [
+    "pm-skill-creator",
+    "skill-authoring-workflow"
+  ],
+  "skills": [
+    {
+      "name": "acquisition-channel-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "评估获客渠道的单位经济模型、客户质量与可扩展性，决定增长渠道该放大、试点还是关停。 Evaluate acquisition channels using unit economics, customer quality, and scalability. Use when deciding whether to scale, test, or kill a growth channel."
+    },
+    {
+      "name": "activation-design",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "定义新用户首次获得真实价值的“激活时刻”，设计最短到达路径，改善试用停滞、装而不用或 onboarding 走不完。 Define the moment a new customer first gets real value, then design the shortest path to it. Use when trials stall, installs sit idle, or onboarding is a checklist nobody finishes."
+    },
+    {
+      "name": "agent-orchestration-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "设计多智能体产品工作流的职责边界、交接与监控，适合复杂 PM 任务拆成并行专家智能体协作。 Design multi-agent AI workflows with clear boundaries, handoffs, and monitoring. Use when a complex PM task should run as parallel specialized agents instead of one linear process."
+    },
+    {
+      "name": "ai-shaped-readiness-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "评估产品团队与流程是“AI-first”还是“AI-shaped”，判断 AI 成熟度并规划下一项团队能力建设。 Assess whether your product work is AI-first or AI-shaped. Use when evaluating AI maturity and choosing the next team capability to build."
+    },
+    {
+      "name": "altitude-horizon-framework",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用“高度与视野”框架理解 PM 到总监的跃迁，诊断职责范围、时间跨度和领导力层级缺口。 Understand the PM-to-Director transition through altitude and horizon thinking. Use when diagnosing scope, time-horizon, or leadership-level gaps."
+    },
+    {
+      "name": "ansoff-matrix",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用安索夫矩阵（Ansoff Matrix）梳理有证据支撑的增长选项并按风险排序，回答下一波增长从哪里来。 Map evidence-backed growth options across the Ansoff Matrix with risk-rated sequencing. Use when the question is where the next tranche of growth comes from, and at what risk."
+    },
+    {
+      "name": "assumption-mapping",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "列出创意或方案背后的关键假设，按重要性和证据强度排序，在投入前找出最脆弱的信念。 List the assumptions behind an idea and rank them by importance and evidence. Use when a plan feels solid and you need to find the beliefs it rests on before you commit."
+    },
+    {
+      "name": "autonomous-investigation",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "上游调研类工作流共享的调查协议：检索计划门禁、事实/推断/假设标签、置信度叠加与可对比输出。 The protocol behind every investigation skill. Use when AI research must proceed without you: search-plan gate, Fact/Inference/Assumption labels, confidence stacking, diffable outputs."
+    },
+    {
+      "name": "backlog-refinement-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "打磨产品待办列表（backlog refinement / 需求梳理），让条目清晰、够小、可测试，解决排期争议和冲刺中途返工。 Get backlog items ready for planning: understood, small, testable. Use when planning stalls on unclear tickets, or items keep growing and bouncing back mid-sprint."
+    },
+    {
+      "name": "battle-card-builder",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "基于公开证据调研并撰写竞品战斗卡（battle card / 销售作战卡），每条论点标注来源，供一线销售直接使用。 Research and draft a competitive battle card from public evidence — every claim labeled and sourced. Use when a rep needs a field-action card, not a research report."
+    },
+    {
+      "name": "business-health-diagnostic",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "从增长、留存、效率和资本效率诊断 SaaS 业务健康度，用于业务复盘会（QBR/经营分析）和排定紧急修复项。 Diagnose SaaS business health across growth, retention, efficiency, and capital. Use when preparing a business review or prioritizing urgent fixes."
+    },
+    {
+      "name": "buying-journey-enablement",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "梳理采购决策小组（buying group）的购买旅程，为每个阶段和角色匹配销售/渠道赋能材料，解决客户采购卡点。 Map how a buying group buys, then assign the enablement asset for each stage and role, for direct sales and partners. Use when Sales has a pile of assets and customers still stall."
+    },
+    {
+      "name": "company-intel",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用网络检索和七个分析透镜调研一家公司、一个行业或一组竞品，产出可供下游产品技能使用的结构化情报。 Research a company, industry, or competitor set using web search and seven analytical lenses. Use when you need structured intel that feeds downstream PM skills."
+    },
+    {
+      "name": "company-research",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "撰写公司调研简报（高管观点、产品战略、组织背景），适合求职面试准备、竞品分析、合作或进入新市场前摸底。 Create a company research brief with executive quotes, product strategy, and org context. Use when preparing for interviews, competitive analysis, partnerships, or market-entry work."
+    },
+    {
+      "name": "competitive-analysis-process",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "六步完整竞品分析流程（从市场格局到战略方向），适合需要全貌判断而不是单张对比表的竞品研究。 Orchestrate a complete competitive analysis across six steps, from landscape to strategic direction. Use when you need the full picture, not a single scan or card."
+    },
+    {
+      "name": "competitive-intel-watch",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "按周期对既有竞品快照做增量监测（delta monitoring），只报实质性变化、附证据引用并提示更新战斗卡。 Scheduled delta monitoring against a prior competitive snapshot. Use when tracking competitors on a cadence: material shifts only, cited evidence, battle-card update flags, runs unattended."
+    },
+    {
+      "name": "competitive-matrix",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "把自家产品与目标客户的真实替代方案放进“收益 vs 差异化”2x2 矩阵，写定位前先看清楚自己站在哪。 Place your product and the persona's real alternatives on a benefit vs. differentiation 2x2. Use when you need an honest read of where you stand before writing a positioning statement."
+    },
+    {
+      "name": "competitive-research-snapshot",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "竞品调研快照与对比矩阵：带来源引用的竞品格局扫描、优劣势对比和对当前产品决策的“所以呢”启示。 Research a competitive landscape with cited snapshots, a comparison matrix, and so-what implications. Use when a product decision needs competitive grounding, not a market report."
+    },
+    {
+      "name": "context-engineering-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "诊断“上下文硬塞”（context stuffing）与真正的上下文工程，适合 AI 工作流臃肿、脆弱或难以稳定控制时。 Diagnose context stuffing vs. context engineering. Use when an AI workflow feels bloated, brittle, or hard to steer reliably."
+    },
+    {
+      "name": "customer-journey-map",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "绘制客户旅程地图（触点、行为、情绪、痛点与指标），用于诊断体验断点或让团队对齐端到端用户流程。 Create a customer journey map across stages, touchpoints, actions, emotions, and metrics. Use when diagnosing a broken experience or aligning a team on the full customer flow."
+    },
+    {
+      "name": "customer-journey-mapping-workshop",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "主持客户旅程地图工作坊（customer journey mapping），通过自适应提问共创某类用户在某场景下的阶段、情绪与机会点。 Run a customer journey mapping workshop with adaptive questions and outputs. Use when you need to map stages, actions, emotions, pain points, and opportunities for a persona and scenario."
+    },
+    {
+      "name": "decision-rights-matrix",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "定义关键产品决策中谁拍板、谁被咨询、谁被知会（RAPID/RACI 类决策权），解决决策拉锯、反复翻案或谁声音大听谁的。 Define who decides, who is consulted, and who is told for key product decisions, with one accountable person each. Use when decisions stall, get reopened, or go to whoever pushes hardest."
+    },
+    {
+      "name": "derisk-measurement-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "识别产品或 AI 创意需要通过什么指标、测试或追踪来降风险，结合内部 DUFV 与外部 PESTEL 做压力测试。 Identify what to measure, test, or track to de-risk a product or AI idea. Use when stress-testing an idea across internal (DUFV) and external (PESTEL) dimensions."
+    },
+    {
+      "name": "director-readiness-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "指导产品经理向产品总监（Director）转型，覆盖准备、面试、入职落地与角色再校准。 Guide the PM-to-Director transition across preparing, interviewing, landing, and recalibrating. Use when leadership scope is changing and you need practical coaching."
+    },
+    {
+      "name": "discovery-habits-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "建立稳定服务产品决策的用户接触节奏（discovery habits），改变“想起来才做调研”的状态。 Set up a steady rhythm of customer contact that feeds decisions. Use when discovery happens in bursts, or never, and you want a habit the team will actually keep."
+    },
+    {
+      "name": "discovery-interview-prep",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "准备用户探索访谈（discovery interview）提纲与计划：明确访谈目标、用户细分、约束和方法，适合问题验证或流失访谈。 Plan customer discovery interviews with the right goal, segment, constraints, and method. Use when preparing interviews for problem validation, churn research, or new product ideas."
+    },
+    {
+      "name": "discovery-process",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "运行完整需求探索循环（discovery），从问题假设出发经访谈、洞察综合到方案实验验证，给团队一条结构化探索路径。 Run a full discovery cycle from problem hypothesis to validated solution. Use when a team needs a structured path through framing, interviews, synthesis, and experiments."
+    },
+    {
+      "name": "eol-checklist",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "制定分阶段把关的产品退市检查清单（EOL checklist / 下线清单），明确每项负责人，适合退市决策已做后的落地执行计划。 Build a phase-gated EOL checklist sized to the sunset, with a named owner on every item. Use when the decision to retire is made and you need the operational plan."
+    },
+    {
+      "name": "eol-internal-enablement",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "在产品退市（EOL/停服）公告前，为客服与销售准备 FAQ、沟通话术和异议处理方案，避免一线措手不及。 Build the support FAQ, sales talking points, and objection handling teams need before an EOL announcement. Use when customer-facing teams must be ready before customers hear."
+    },
+    {
+      "name": "eol-message",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "撰写产品退市/停服公告（EOL announcement），从简短通知到分阶段完整沟通，涵盖原因、客户影响与后续安排。 Write a right-sized EOL announcement — brief notice through full phased comms — with rationale, customer impact, and next steps. Use when retiring a product, feature, or plan."
+    },
+    {
+      "name": "eol-process",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "端到端产品退市/下线流程（EOL / sunset），覆盖决策、内部对齐、计划、准备、公告到收尾关闭全链路。 Run a product sunset end to end — decide, align, plan, prepare, announce, close. Use when you need the whole EOL process, not just one artifact."
+    },
+    {
+      "name": "eol-readiness-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "评估某产品或功能是否该退役（kill / sunset / 下线）的 go/no-go 决策，并匹配合理的退市投入力度。 Run a go/no-go assessment for retiring a product or feature, then right-size the effort. Use when someone says \"we should probably kill this\" and nobody has made the call."
+    },
+    {
+      "name": "eol-stakeholder-sequence",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "规划产品退市沟通的干系人顺序与谈话要点，在正式对外公告前先排掉内部与大客户的地雷。 Plan who to talk to about a sunset, in what order, and what each conversation must cover. Use when an EOL decision is made and you want the landmines found before the announcement."
+    },
+    {
+      "name": "epic-breakdown-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "把大 Epic 拆解为可交付的用户故事（epic breakdown），采用 Humanizing Work 拆分模式，解决无法估算和排期的问题。 Break down epics into user stories with Humanizing Work split patterns. Use when a backlog item is too large to estimate, sequence, or deliver safely."
+    },
+    {
+      "name": "epic-hypothesis",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "把 Epic/大型项目写成可验证的假设（epic hypothesis），明确目标用户、预期结果和验证方式，用于路线图和立项前定义。 Frame an epic as a testable hypothesis with target user, expected outcome, and validation method. Use when defining a major initiative before roadmap, discovery, or delivery planning."
+    },
+    {
+      "name": "executive-onboarding-playbook",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "制定 VP / CPO 级别产品高管的 30-60-90 天诊断式入职计划（executive onboarding），避免新官上任急于大改。 Plan a VP or CPO 30-60-90 day diagnostic onboarding path. Use when entering a new executive product role and avoiding premature change."
+    },
+    {
+      "name": "feature-investment-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用收入影响、成本结构、ROI 和战略契合度评估功能投入是否值得（feature investment / 功能立项 ROI）。 Evaluate feature investments using revenue impact, cost structure, ROI, and strategy. Use when deciding whether a feature deserves investment."
+    },
+    {
+      "name": "finance-based-pricing-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用 ARPU、转化率、流失风险、NRR 和回收期评估定价调整方案（涨价/降价/改套餐）该不该上线。 Evaluate pricing changes using ARPU, conversion, churn risk, NRR, and payback. Use when deciding whether a pricing move should ship."
+    },
+    {
+      "name": "finance-metrics-quickref",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "快速查询 SaaS 财务与运营指标的定义、计算公式和参考基准（如 CAC、LTV、NRR、毛利率）。 Look up SaaS finance metrics, formulas, and benchmarks fast. Use when you need a quick metric definition, formula, or benchmark during analysis."
+    },
+    {
+      "name": "incoming-request-advisor",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "解读老板、客户或合作方突然发来的消息/需求（Slack、邮件、临时指派、升级投诉），拆解字面要求与真实 JTBD 并起草得体回复。 Decode an incoming message into a structured breakdown separating the literal ask from the job-to-be-done. Use when a loaded Slack ping, email, mandate, or escalation needs a reply."
+    },
+    {
+      "name": "intel-discipline-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "把模糊的竞品或市场研究问题分诊到合适的情报收集渠道、频率与执行技能，解决“知道要查但不知从哪查起”。 Triage a competitive or market question into the right intelligence disciplines, cadence, and executing skill. Use when you know something needs researching but not which channel to run."
+    },
+    {
+      "name": "intelligence-collection-disciplines",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "像情报机构一样做竞品调研：八类情报收集渠道（OSINT 到 MASINT）、信号到推断的证据链与多源交叉验证。 Run competitive research like an intelligence agency: eight collection disciplines (OSINT to MASINT), signal-to-inference chains, and fusion. Use when one-source research isn't enough."
+    },
+    {
+      "name": "jobs-to-be-done",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用 JTBD（Jobs to Be Done，用户任务理论）拆解客户想完成的任务、痛点与期望收益，用于澄清未满足需求、重新定位或优化产品信息。 Uncover customer jobs, pains, and gains in a structured JTBD format. Use when clarifying unmet needs, repositioning a product, or improving discovery and messaging."
+    },
+    {
+      "name": "launch-metrics",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "在产品发布前定义上线成功指标、触发动作阈值以及 30/90/180 天复盘节点，让团队尽早知道发布是否奏效。 Define launch success metrics, decision triggers, and 30/90/180-day reviews before launch. Use when you need to know early whether a launch is working and what you will do if it isn't."
+    },
+    {
+      "name": "launch-plan",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "按发布层级制定完整上线计划（launch plan / GTM 发布准备），明确负责人、时间、go/no-go 标准和就绪度评分卡。 Build a launch plan sized by tier: owners, dates, go/no-go criteria, and a readiness scorecard. Use when a launch needs every function ready at once and nobody has defined 'ready'."
+    },
+    {
+      "name": "lean-ux-canvas",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "引导团队完成 Lean UX Canvas v2（精益 UX 画布），框定业务问题、暴露关键假设并确定下一步要学什么。 Guide teams through Lean UX Canvas v2. Use when framing a business problem, surfacing assumptions, and defining what to learn next."
+    },
+    {
+      "name": "lifecycle-play-advisor",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "判断产品当前处于生命周期的哪个阶段，并选择延展、替代还是退市（extend/replace/retire）的应对策略。 Diagnose where a product sits in its lifecycle and which play fits — extend, replace, or retire. Use when a product is fading and you need the call, not just the worry."
+    },
+    {
+      "name": "market-landscape-scan",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "扫描市场格局：细分市场、主要玩家、替代方案和空白机会，附引用证据，适合进入或重新评估一个市场前摸底。 Map a market's segments, players, substitutes, and whitespace with cited evidence. Use when entering or re-evaluating a market before sizing, positioning, or picking competitors to study."
+    },
+    {
+      "name": "message-house",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "搭建产品信息屋（Message House）：一句核心主张、三大价值支柱、有出处的证据支撑，以及面向不同角色和渠道的变体话术。 Build a message house: one roof message, three value pillars, sourced proof, a foundation, and role and channel variants. Use when Marketing, Sales, and partners each tell a different story."
+    },
+    {
+      "name": "now-next-later-roadmap",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "制定 Now / Next / Later（现在/接下来/以后）战略路线图，强调成果与学习目标而非按日期堆功能，并附战术发布切片。 Build a strategic Now / Next / Later roadmap of product outcomes, with a tactical release plan of epics under it. Use when you need a roadmap that shows intent and learning, not features by date."
+    },
+    {
+      "name": "opportunity-solution-tree",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "绘制机会解决方案树（OST, Opportunity Solution Tree），从业务成果到机会、方案和实验，把老板/干系人塞来的功能需求还原成问题。 Build an Opportunity Solution Tree from outcomes to opportunities, solutions, and tests. Use when a stakeholder request needs problem framing before you decide what to build."
+    },
+    {
+      "name": "organic-growth-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "判断该走哪条内生增长路径（新细分人群、新地域、新渠道或新产品），定位增长瓶颈所在的麦肯锡增长层级。 Identify which organic growth path to pursue — new segments, geographies, channels, or products. Use when diagnosing where a growth constraint lives and which McKinsey growth level to act on next."
+    },
+    {
+      "name": "pestel-analysis",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用 PESTEL（政治、经济、社会、技术、环境、法律）分析宏观外部力量对产品、路线图或战略的影响。 Analyze political, economic, social, technological, environmental, and legal forces. Use when external market shifts could materially affect a product, roadmap, or strategy."
+    },
+    {
+      "name": "pestel-delta-monitor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "对既往 PESTEL 分析做季度复扫（delta scan），追踪宏观因素变化、被打破的旧假设和新增风险机会。 Quarterly re-scan of a prior PESTEL analysis. Use when checking which macro factors moved, which assumptions broke, and what's new — turning PESTEL from a workshop artifact into a radar."
+    },
+    {
+      "name": "pm-discover",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-command",
+      "sourceCommand": "commands/discover.md",
+      "description": "从产品想法到证据：完整的需求探索与问题验证流程，覆盖问题框定、访谈规划、机会树与 PoL 验证探针，适合有一个新想法或模糊方向、想系统判断值不值得做时。 Run a structured discovery flow from problem framing through opportunity mapping and validation planning."
+    },
+    {
+      "name": "pm-leadership-transition",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-command",
+      "sourceCommand": "commands/leadership-transition.md",
+      "description": "PM 晋升总监或 VP/CPO 的角色转型辅导：高度与视野诊断、岗位胜任差距与 30-60-90 天落地计划，适合准备晋升答辩、刚升管理岗或想从执行型 PM 转向产品战略与组织管理时。 Guide PM to Director to VP/CPO transition planning with role-fit diagnostics and onboarding guidance."
+    },
+    {
+      "name": "pm-plan-roadmap",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-command",
+      "sourceCommand": "commands/plan-roadmap.md",
+      "description": "把战略和已验证的机会转成排好节奏的产品路线图：明确战略取舍、Epic 假设、候选项打分排序与发布切片，适合需要制定季度或半年路线图、向上汇报路线图或把 backlog 组织成可执行节奏时。 Turn strategy and validated opportunities into a sequenced roadmap with clear tradeoffs."
+    },
+    {
+      "name": "pm-prioritize",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-command",
+      "sourceCommand": "commands/prioritize.md",
+      "description": "结合商业回报与战略约束排定需求优先级：选定评分框架、对候选清单逐项打分排序，并按适用情况纳入功能 ROI、获客渠道与定价维度，给出带明确取舍的排序主表，适合候选需求太多、多方抢资源、不知道先做哪个时。 Select what to work on next using the right prioritization method for your context."
+    },
+    {
+      "name": "pm-role-charter",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "撰写一页纸 PM 岗位职责章程（role charter），明确负责什么、拍板什么、影响什么、用什么指标考核，解决职责重叠与背锅。 Write a one-page charter for a PM role: what it owns, decides, influences, and is measured on. Use when expectations clash, scope creeps, or a PM is held accountable for things they can't control."
+    },
+    {
+      "name": "pm-skills-navigator",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "产品经理方法总导航：当你不知道当前产品问题该用哪个技能、不知道从哪个阶段入手，或想把模糊处境理出下一步路线时使用。 Find the right PM skill for the situation on your desk. Use when you don't know where you are in the product lifecycle or which skill in this library to start with."
+    },
+    {
+      "name": "pm-strategy",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-command",
+      "sourceCommand": "commands/strategy.md",
+      "description": "从市场定位到路线图选择的完整产品战略流程：明确目标客户与定位、核心问题、机会取舍与战略方向，适合产品定位模糊、进入新市场、战略复盘或需要向管理层讲清做什么与不做什么时。 Build product strategy from positioning through opportunity and roadmap decisions."
+    },
+    {
+      "name": "pm-write-prd",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-command",
+      "sourceCommand": "commands/write-prd.md",
+      "description": "从问题到研发就绪：串联问题定义、用户画像、完整 PRD、用户故事与验收标准拆分，直接产出结构完整、可评审的 PRD 文档，适合需求方向已初步明确、需要写需求规格文档或准备研发评审时。 Create a decision-ready PRD by chaining problem framing, requirements definition, and story scaffolding."
+    },
+    {
+      "name": "pol-probe",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "设计低成本的“生存力验证探针”（Proof of Life probe）来测试高风险假设，在投入正式研发前先拿到残酷真实的反馈。 Define a Proof of Life probe to test a risky hypothesis cheaply. Use when you need harsh truth before building real product."
+    },
+    {
+      "name": "pol-probe-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "根据假设类型、风险等级和可用资源挑选最合适的 Proof of Life（PoL）验证探针，匹配真实学习目标而非顺手工具。 Select the right Proof of Life (PoL) probe based on hypothesis, risk, and resources. Use this to match the validation method to the real learning goal, not tooling comfort."
+    },
+    {
+      "name": "porters-five-forces",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用波特五力模型分析行业结构（每项评级附可查证信号），落到行业利润池判断，适合评估市场进入或解释利润率下滑原因。 Read an industry's structure through Porter's Five Forces with documented signals per rating, ending at the profit pool. Use when weighing market entry or when margins erode and nobody can say why."
+    },
+    {
+      "name": "positioning-statement",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "撰写 Geoffrey Moore 风格的产品定位陈述（positioning statement），明确服务对象、核心问题、所属品类与差异化优势。 Create a Geoffrey Moore-style positioning statement. Use when clarifying who you serve, what problem you solve, your category, and why you're different from alternatives."
+    },
+    {
+      "name": "positioning-workshop",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "主持产品定位工作坊（positioning workshop）：当产品卖点模糊、同质化严重或团队各说各话时，梳理目标客户、未满足需求、品类与差异化。 Run a positioning workshop that surfaces target customer, unmet need, category, benefits, and differentiation. Use when your product messaging feels fuzzy, generic, or misaligned."
+    },
+    {
+      "name": "prd-development",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "撰写结构完整、连接问题-用户-方案-成功标准的 PRD（产品需求文档），把探索笔记转成研发可执行、可评审的需求文档。 Build a structured PRD that connects problem, users, solution, and success criteria. Use when turning discovery notes into an engineering-ready document for a major initiative."
+    },
+    {
+      "name": "press-release",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "撰写亚马逊风格的新闻稿（Amazon PR/FAQ 逆向工作法），在动手开发前先对齐客户价值与产品卖点。 Write an Amazon-style press release that defines customer value before building. Use when aligning stakeholders on a new product, feature, or strategic bet."
+    },
+    {
+      "name": "pricing-packaging-tracker",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "按月度或季度追踪竞品定价与套餐变化（pricing and packaging tracker），形成可对比的时间序列，监测档位、门槛和限额变动。 Track competitor pricing and packaging as a diffable time series. Use when monitoring tiers, gates, limits, and price moves on a monthly or quarterly cadence."
+    },
+    {
+      "name": "prioritization-advisor",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "根据产品阶段、团队处境和干系人诉求选择合适的优先级框架（RICE、ICE、价值/工作量等），解决需求排期吵架。 Choose a prioritization framework based on stage, team context, and stakeholder needs. Use when deciding between RICE, ICE, value/effort, or another scoring approach."
+    },
+    {
+      "name": "problem-framing-canvas",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用 MITRE 问题框定画布（Problem Framing Canvas）理清问题定义，在急着跳到解决方案之前先达成共识。 Guide teams through MITRE's Problem Framing Canvas. Use when you need a clearer problem statement before jumping to solutions."
+    },
+    {
+      "name": "problem-statement",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "撰写以用户为中心的问题陈述（problem statement），说清谁受阻、想完成什么、为何重要、体验感受如何。 Write a user-centered problem statement with who is blocked, what they are trying to do, why it matters, and how it feels. Use when framing discovery, prioritization, or a PRD."
+    },
+    {
+      "name": "product-lifecycle-plays",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "对照产品生命周期阶段选择延展、替代或退市打法（lifecycle plays），适合产品进入成熟期或衰退期后判断下一步动作。 Map a product's lifecycle stage and choose between extension, replacement, and retirement plays. Use when a product is maturing or declining and the next move isn't obvious."
+    },
+    {
+      "name": "product-sense-interview-answer",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "组织 PM 产品感面试（product sense interview）的口语化回答结构，包含假设、用户细分、痛点排序与 MVP 取舍。 Structure a spoken PM product-sense answer with assumptions, segmentation, pain-point prioritization, and MVP tradeoffs. Use when practicing design, improve, or build-next interview questions."
+    },
+    {
+      "name": "product-strategy-session",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "主持端到端产品战略研讨会（product strategy session），串联定位、需求探索与路线图规划，先确立方向再投入执行。 Run an end-to-end product strategy session across positioning, discovery, and roadmap planning. Use when a team needs validated direction before committing to execution."
+    },
+    {
+      "name": "proto-persona",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "基于现有调研、市场信号和团队认知快速创建临时用户画像（proto-persona），在深入验证前先形成工作假设。 Create a proto-persona from current research, market signals, and team knowledge. Use when you need a working customer profile before deeper validation."
+    },
+    {
+      "name": "recommendation-canvas",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用结果、假设、风险与定位维度评估一个 AI 产品创意，判断它是否值得投入或向管理层推荐。 Evaluate an AI product idea across outcomes, hypotheses, risks, and positioning. Use when deciding whether an AI solution deserves investment or recommendation."
+    },
+    {
+      "name": "release-readiness",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "上线前就绪检查（release readiness）：测试、灰度发布、监控告警、回滚预案和客服准备，识别发布风险与回退方案。 Check a release is safe to ship: tests, rollout, monitoring, rollback, support. Use when a build is about to go out and you need to know what could hurt, and how you'd undo it."
+    },
+    {
+      "name": "research-synthesis",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "将原始访谈记录和用户反馈归纳为研究主题、洞察与机会陈述（research synthesis / 用户反馈聚类），在拍板前先读懂用户声音。 Turn raw interview notes and feedback into themes, insights, and opportunity statements. Use when you have a pile of research and need to know what it says before deciding anything."
+    },
+    {
+      "name": "retention-diagnostic-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "诊断客户流失、续费下滑或活跃度降低的根因，匹配对症的留存方案，避免盲目上召回活动。 Find why customers leave or go quiet, then pick the fix that fits. Use when churn or renewal numbers slipped and you need the cause before you launch a retention program."
+    },
+    {
+      "name": "roadmap-planning",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "制定战略产品路线图（roadmap planning），串联优先级排序、Epic 定义、干系人对齐与节奏排序，把战略变成团队可执行计划。 Plan a strategic roadmap across prioritization, epic definition, stakeholder alignment, and sequencing. Use when turning strategy into a release plan that teams can execute."
+    },
+    {
+      "name": "saas-economics-efficiency-metrics",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "评估 SaaS 单位经济模型与资本效率（CAC 回收期、Rule of 40 等），判断业务能否健康扩张或需要先纠偏。 Evaluate SaaS unit economics and capital efficiency. Use when deciding whether the business can scale efficiently or needs correction."
+    },
+    {
+      "name": "saas-revenue-growth-metrics",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "计算 SaaS 收入、留存与增长指标（ARR/MRR、 churn、扩张收入、PMF 信号），诊断增长动能和流失问题。 Calculate SaaS revenue, retention, and growth metrics. Use when diagnosing momentum, churn, expansion, or product-market-fit signals."
+    },
+    {
+      "name": "sales-value-narrative",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "构建销售价值叙事（sales value narrative）：为什么要变、为什么现在、为什么选我们、分角色价值与禁区话术。 Build a sales value narrative: why change, why now, why us, value by buying-group role, objections, and a do-not-say list. Use when Sales or partners must explain value with claims they can defend."
+    },
+    {
+      "name": "sprint-planning",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "围绕冲刺目标、真实产能和明确风险做 Sprint 规划（敏捷迭代计划），解决冲刺遗留、工单杂乱和目标不清的问题。 Plan a sprint around a goal, real capacity, and named risks. Use when a team's sprints end with carryover, a pile of unrelated tickets, or a goal nobody can state."
+    },
+    {
+      "name": "stakeholder-engagement-advisor",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "为某个关键干系人制定针对性沟通策略，适合争取资源、化解阻力或在关键里程碑前搞定关键关系人。 Plan engagement for a specific stakeholder. Use when preparing an outreach, navigating resistance, or aligning a critical relationship before a key milestone."
+    },
+    {
+      "name": "stakeholder-identification",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "在制定沟通计划前全面盘点项目干系人（stakeholder identification），适合新项目立项、探索范围界定或大型跨部门协作启动。 Map every stakeholder before engaging anyone. Use when launching an initiative, scoping discovery, or building an engagement plan from scratch."
+    },
+    {
+      "name": "stakeholder-mapping",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "用两张互补矩阵对干系人做优先级分层（stakeholder mapping / 权力-利益矩阵），明确谁需要重点沟通、谁的声音需要放大。 Prioritize stakeholders using two complementary grids. Use when setting engagement strategy and surfacing whose voice needs elevating after stakeholder identification."
+    },
+    {
+      "name": "storyboard",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "创建六格用户故事分镜（storyboard），用画面讲清用户从遇到问题到获得解决方案的过程，适合方案评审对齐和演示。 Create a six-frame storyboard that shows a user's journey from problem to solution. Use when you need a fast narrative for alignment, concept reviews, or demos."
+    },
+    {
+      "name": "survey-design-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "判断问卷调研（survey）是不是合适工具并设计问题，避免发出有诱导性、收回来无法用的问卷。 Decide whether a survey is the right tool, then shape it. Use when you're about to send a survey and want to learn something real instead of collecting biased, unusable answers."
+    },
+    {
+      "name": "swot-analysis",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "基于公开来源为一家公司（自家或竞品）做带来源引用的 SWOT 分析，并推导 SO/WO/ST/WT 交叉策略，适合战略复盘与竞品深研。 Build an evidence-cited SWOT of one company — yours or a competitor's — from public sources, ending with the S-O/W-T crossings. Use for strategy reviews, board prep, or competitor depth."
+    },
+    {
+      "name": "tam-sam-som-calculator",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "测算市场规模 TAM / SAM / SOM（可获取市场容量），显式列出假设、测算方法和注意事项，用于商业论证、立项或高管汇报。 Calculate TAM, SAM, and SOM with explicit assumptions, methods, and caveats. Use when sizing a market for a product idea, business case, or executive review."
+    },
+    {
+      "name": "usage-data-investigation",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "基于产品埋点与行为数据分析用户真实做了什么（usage data investigation），每条结论标注事实/推断/假设，用行为证据代替拍脑袋。 Investigate what customers actually do from product analytics, with every claim labeled Fact, Inference, or Assumption. Use when you need behavior evidence, not opinions, before deciding."
+    },
+    {
+      "name": "user-story",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "撰写标准用户故事（user story）与 Gherkin 格式验收标准（Given/When/Then），把用户需求转成研发可直接开发、测试可验收的工作项。 Create user stories with Mike Cohn format and Gherkin acceptance criteria. Use when turning user needs into development-ready work with clear outcomes and testable conditions."
+    },
+    {
+      "name": "user-story-mapping",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "绘制用户故事地图（user story map）：活动、步骤、任务与 Now/Next/Later 成果切片，在决定先做什么之前对齐完整用户流程。 Create a user story map: activities, steps, tasks, and Now / Next / Later outcome slices. Use when you need a shared picture of how people get a job done before deciding what to do first."
+    },
+    {
+      "name": "user-story-mapping-workshop",
+      "tier": "user-entry",
+      "userInvocable": true,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "主持用户故事地图工作坊（story mapping workshop），从问题框定一路共创出按 Now/Next/Later 切分优先级的故事地图。 Run a story mapping workshop from framing to a sliced map, offering neighbor skills along the way. Use when a team needs a shared map with Now / Next / Later outcome slices."
+    },
+    {
+      "name": "user-story-splitting",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "把过大的用户故事或 Epic 按成熟模式拆小（user story splitting），使其可独立估算、排期和发布，适合待办事项粒度太大时。 Break a large story or epic into smaller deliverable stories using proven split patterns. Use when backlog items are too big for estimation, sequencing, or independent release."
+    },
+    {
+      "name": "voice-of-customer-miner",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "挖掘公开评论、应用商店评价和论坛讨论（VOC 客户之声），找出未满足需求、竞品弱点与换购触发点，每条附原文引用。 Mine public reviews, app stores, and forums for unmet needs, competitor weaknesses, and switching triggers — with quoted evidence. Use when you want customer voice without waiting on interviews."
+    },
+    {
+      "name": "vp-cpo-readiness-advisor",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "指导产品负责人向 VP / CPO 高管层级跃迁，覆盖准备、面试、入职落地与职责再校准。 Guide the transition to VP or CPO across preparing, interviewing, landing, and recalibrating. Use when executive product scope is changing fast."
+    },
+    {
+      "name": "workshop-facilitation",
+      "tier": "internal-helper",
+      "userInvocable": false,
+      "modelInvocable": true,
+      "origin": "upstream-skill",
+      "description": "工作坊引导协议：为交互式技能提供一致的一问一答节奏、编号选项、进度追踪与中途插话处理。 Facilitate workshop sessions in a one-step, multi-turn flow. Use when an interactive skill needs consistent pacing, options, and progress tracking."
+    }
+  ]
+}

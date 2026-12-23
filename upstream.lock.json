@@ -1,0 +1,13 @@
+{
+  "upstreamRepo": "https://github.com/deanpeters/Product-Manager-Skills",
+  "upstreamCommit": "222e27f4101d38146583874a92720593679dd809",
+  "syncedAt": "2026-12-22",
+  "license": "CC-BY-NC-SA-4.0",
+  "attribution": "Dean Peters (https://github.com/deanpeters)",
+  "bundledUpstreamSkills": 95,
+  "generatedFlowsFromCommands": 6,
+  "excludedUpstreamSkills": [
+    "pm-skill-creator",
+    "skill-authoring-workflow"
+  ]
+}
