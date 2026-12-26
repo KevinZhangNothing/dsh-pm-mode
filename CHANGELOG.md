@@ -2,6 +2,18 @@
 
 All notable changes to `dsh-pm-mode` are documented here.
 
+## [Unreleased]
+
+### Added
+- Multi-host deterministic build (`scripts/build-hosts.mjs`) generating `pm-mode-opencode`, `pm-mode-pi` and Preview `pm-mode-mcode` packages under `packages/` from the single source of truth (`skills/`, `skills.manifest.json`, `upstream.lock.json`, `src/persona/`), with host-neutral skill copies, normalized frontmatter, `pm-manifest.json`, generated `persona.md` with the embedded 101-skill index, and MCode `.minimax-plugin/plugin.json` / `hooks/hooks.json` / `icon.png` artifacts. The root `dsh-pm-mode` bundle is unchanged.
+- Shared PM coach persona `src/persona/core.md` plus host overlays `src/persona/hosts/{opencode,pi,mcode}.md`.
+- Split licensing: original adapter and build/pack tooling code under MIT (`LICENSE-MIT`), adapted skills/persona/descriptions remain CC BY-NC-SA 4.0, with per-package `LICENSE.md` and updated `THIRD_PARTY_NOTICES.md` / `LICENSING.md`.
+- Offline validation and packaging helpers: `scripts/validate-hosts.mjs`, `scripts/pack-release.mjs` (4 self-contained release tarballs and `SHA256SUMS.txt`, no install lifecycle scripts), `tests/` and per-package contract tests.
+- `pm-mode-opencode` (OpenCode V2 plugin, verified on OpenCode v2.6.7 with isolated real `opencode serve` + local mock model): `pm` primary agent, 24 `/entry-name` commands (`switchAgent` + user-message `<skill_content>` injection), dedicated `pm_skill` tool for all 101 skills with project/user override priority and non-PM tool-declaration removal plus agent check, deliberately keeping skills out of OpenCode's global skill registry (where skill attachments bypass permission hooks in v2.6.7).
+- `pm-mode-pi` (native Pi Package, verified on Pi 1.11.0 via isolated `pi install` + real Pi RPC sessions + local mock model, and against unpacked npm tarball): `/pm` command with completions, 24 `/name` input-hook entries (77 background skills pass through untouched), `pm_skill` tool active only in PM mode, section-based persona injection, per-session persisted state restored on `resume` and `session_tree` and isolated on `new_session`, and clean `pi remove` uninstall.
+- `pm-mode-mcode` (MiniMax Code local plugin **Preview**, verified on MCode 0.7.4 offline CLI and hook protocol): strict `.minimax-plugin/plugin.json` declaring 24 native skills (`skillCount: 24`), 77 on-disk methods read by absolute path, `UserPromptSubmit`/`SessionStart` hook with per-session hashed state in `PLUGIN_DATA`, atomic file writes, negation-aware exit detection, and an ownership-checked copy installer (`install.mjs` with `--dry-run` / `--install` / `--uninstall` and zero-symlink policy). Live MCode LLM turns require a signed-in MiniMax account and are documented as a manual acceptance checklist.
+- Multi-host product plan, decision records and acceptance evidence under `docs/pm/`.
+
 ## [0.1.0] - 2026-12-23
 
 ### Added

@@ -9,7 +9,40 @@ A **Product Manager (产品经理)** Agent preset for [DeepSeek Harness (DSH)](h
 
 > **Attribution**: Bundled methods come from Dean Peters' [Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) (pinned upstream commit `222e27f4`, see [upstream.lock.json](./upstream.lock.json)), used under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) with adaptations for DSH. This package is **not** an official release of the upstream project. See [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) for the full list of changes and license details.
 
-## Why a preset with bundled skills
+## Multi-harness support: DSH · OpenCode · Pi agent · MiniMax Code
+
+In addition to the native DSH bundle (`dsh-pm-mode`), this repository ships standalone multi-host PM Mode packages. They share **one source of skills and PM coaching rules** while using each host's native role/mode mechanisms to preserve role isolation and 24/77 skill layering — rather than dumping 101 skills into a shared directory like `~/.agents/skills`.
+
+> Why not a shared skills folder? `~/.agents/skills` is scanned by every session of multiple hosts, flooding coding sessions with 101 skills. Pi also ignores `user-invocable: false`, OpenCode uses different skill fields and `skill({ id })` semantics, and MiniMax Code only loads skills explicitly listed in its manifest. Native per-host shells keep the 24 visible entries / 77 background methods split intact.
+
+| Host | Support level | Native form & how to enter | Skill layering & isolation | Verified baseline |
+| --- | --- | --- | --- | --- |
+| **DSH** | GA (reference) | Native Agent Preset `pm` (`产品经理`) in mode selector | Preset-scoped bundled skills (24 user-invocable / 77 `user-invocable: false`), 48k tool-result pruner threshold | `0.3.0-rc.4` / `0.3.0-rc.5` |
+| **OpenCode** | GA | OpenCode V2 plugin `pm-mode-opencode`: registers `pm` primary agent + 24 `/entry-name` commands | Skills are **not** put in OpenCode's global skill registry; all 101 load via dedicated `pm_skill` tool; `context` hook removes `pm_skill` declaration for non-PM agents and tool checks `context.agent`; entry commands switch session to `pm` and inject `<skill_content>` in user message | `v2.6.7` |
+| **Pi agent** | GA | Native Pi Package `pm-mode-pi`: `/pm` toggles mode, `/pm <entry> <input>` or direct `/entry-name` for 24 entries | `pi` manifest sets `skills: []` so 101 skills never become native Pi skills; `pm_skill` tool loads all 101; state persisted per session (`resume` and `/tree` restore, `/new` stays clean) | `1.11.0` |
+| **MiniMax Code (MCode)** | **Preview** | Local plugin `pm-mode`: 24 native Skill `/name` entries + hook-injected persona | **Soft isolation**: 24 entries are visible in `/` for all sessions while plugin enabled; 77 backend methods stay unregistered and are read via absolute path with `read`; hook injects persona on entry, session resume and post-compaction SessionStart (no per-turn re-injection) | `0.7.4` (registration/materialization/enable-disable/hook protocol verified; live LLM turns require a signed-in MCode session) |
+
+### Quick start per host
+
+**Build step for source checkouts only**: after cloning this repository, run `npm run build:hosts` once at the repo root to generate each adapter package's `skills/`, `persona.md`, etc. (generated artifacts are gitignored). Release tarballs / published npm packages already include prebuilt files and need **no** build step.
+
+- **OpenCode (`pm-mode-opencode`)**:
+  - Once published to npm: `opencode plugin add pm-mode-opencode` (uninstall: `opencode plugin remove pm-mode-opencode`).
+  - From source: after `npm run build:hosts`, add the **absolute path** of `packages/opencode` to `"plugins"` in `opencode.json(c)` (`opencode plugin add` does not accept local directory paths). From a release tarball: unpack and add the unpacked directory path to `"plugins"`.
+  - Enter: select `pm` in the agent selector or run one of the 24 `/entry-name` commands (e.g. `/pm-write-prd`). Exit: switch back to `build`/`plan` in the agent selector (always switch out of `pm` before uninstalling).
+- **Pi agent (`pm-mode-pi`)**:
+  - Once published to npm: `pi install npm:pm-mode-pi` (uninstall: `pi remove npm:pm-mode-pi`).
+  - From source: run `npm run build:hosts`, then `pi install /abs/path/to/dsh-pm-mode/packages/pi` (uninstall with the same source string). **Do not** run `pi install` on the repository root (root is a DSH bundle; Pi would fall back to auto-discovering `skills/`). Use the npm package `pm-mode-pi` or the `packages/pi` subdirectory.
+  - Enter: `/pm`, then ask naturally, or `/pm <entry-name|1-24> <input>`, or directly `/<one-of-24-entries>` (e.g. `/prd-development`). Exit: `/pm off`.
+- **MiniMax Code / MCode (`pm-mode-mcode` · Preview)**:
+  - From source: run `npm run build:hosts`, preview with `node packages/mcode/scripts/install.mjs --dry-run`, then install with `node packages/mcode/scripts/install.mjs --install` (`--data-dir <dir>` supported; from an unpacked release tarball run `node package/scripts/install.mjs --install`). Files are copied as a real directory (no symlinks, no config/sqlite edits, ownership-checked) to `${MINIMAX_DATA_DIR:-~/.minimax}/plugins/pm-mode`. Start a new MCode session afterwards.
+  - Verify: `mcode plugin list --available --json` shows `pm-mode@local` enabled with `capabilities.skillCount === 24`.
+  - Enter: invoke one of the 24 native skills (`/pm-write-prd`, etc.) or say 「进入产品经理模式」. Exit: say 「退出产品经理模式」 (most reliable; `/pm-exit` also works if your client forwards unknown slash text). Uninstall: from a source checkout `node packages/mcode/scripts/install.mjs --uninstall`, or after unpacking a release tarball `node package/scripts/install.mjs --uninstall`.
+  - MCode's `mcode exec` requires a signed-in MiniMax account even for custom providers, so live LLM turns were not automated in an unauthenticated sandbox. Follow the 2-minute manual checklist in `packages/mcode/README.md` on GitHub. Prefer DSH or OpenCode if you want a hard role-isolated preset.
+
+To build all four release tarballs locally (prebuilt content included): run `npm run pack:release` — outputs land in `release/` together with `SHA256SUMS.txt`.
+
+## Why a preset with bundled skills (DSH native form)
 
 - **Agent preset shell**: Adds a `产品经理` card to DSH's mode selector under the Custom group. Sessions in this mode stay in a product-coach persona instead of reverting to coding-assistant habits, and your existing presets or default preset are not changed.
 - **Curated skill layering**: All 101 skills are bundled with the preset scope (they never leak into your standard/coding presets). Of those 101 bundled skills:
@@ -17,6 +50,8 @@ A **Product Manager (产品经理)** Agent preset for [DeepSeek Harness (DSH)](h
   - **77** set `user-invocable: false` so they **do not clutter your slash menu**, yet remain `modelInvocable` in the model's skill catalog and load automatically via the `skill` tool.
 
 ## Installation
+
+> This section and **How to use** below describe the **native DSH plugin**. For OpenCode / Pi / MCode see **Multi-harness support** above.
 
 Requires DSH **`^0.3.0-rc.4`**. Pure declarative bundle: no install scripts, no runtime npm dependencies, no build step.
 
@@ -81,12 +116,29 @@ PYTHONDONTWRITEBYTECODE=1 python3 -B scripts/validate.py      # validates struct
 
 Run `python3 scripts/validate.py` locally — when DeepSeek Harness is installed on your machine it also runs `scripts/validate-dsh.mjs` against real DSH schemas and `EntryTree` mounting; in CI it runs all Python checks.
 
+### Multi-host build, tests and packaging
+
+`packages/*/{skills,persona.md}` (plus `pm-manifest.json` for OpenCode/Pi) and generated license copies are deterministic build outputs (gitignored, never committed as a second skill source):
+
+```bash
+npm run build:hosts            # generate OpenCode / Pi / MCode package content
+npm run build:hosts -- --check # verify generated outputs are up-to-date without writing
+npm run validate:hosts         # offline manifest / 24+77 / link / license / root-DSH guardrails
+npm run test:hosts             # offline unit & contract tests via node:test
+npm run pack:release           # pack 4 self-contained tarballs + release/SHA256SUMS.txt
+```
+
+With local host binaries installed, zero-cost real-host E2E suites (local mock OpenAI server / isolated CLI data dirs, no API keys needed) can be run with `node packages/opencode/e2e/e2e.mjs`, `node packages/pi/e2e/e2e.mjs`, and `node packages/mcode/e2e/e2e.mjs`.
+
+The scripts never publish externally. To publish after verification: make sure `npm run build:hosts` has been run (packages deliberately have no `prepack` lifecycle scripts), then run `npm publish` **inside each** `packages/opencode` or `packages/pi` (or `packages/mcode`) directory independently (check package-name availability on npm first), and upload the matching `release/*.tgz` files to a GitHub Release. For DSH releases that keep the unversioned asset URL `.../releases/download/<tag>/dsh-pm-mode.tgz`, upload a copy of `dsh-pm-mode-<version>.tgz` named `dsh-pm-mode.tgz` and bump the version link in `README.md` accordingly. Root `package.json` intentionally does not use npm workspaces, so DSH git/tarball installs remain unchanged.
+
 ## License (CC BY-NC-SA 4.0 — non-commercial for the skills themselves)
 
 Licensed under **[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)** in line with upstream (see [LICENSE](./LICENSE), plain-language permissions in [LICENSING.md](./LICENSING.md), and [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)):
 - **Allowed**: personal use, internal use inside for-profit companies, copying for teammates, modifying, and redistributing adapted skill sets with attribution + CC BY-NC-SA 4.0.
 - **Not allowed without Dean Peters' written permission**: selling the skills themselves (packaging them into paid products, courses, or consulting deliverables where the skills are the deliverable).
 - **Outputs you produce** with these skills (PRDs, analyses, roadmaps, etc.) belong to you / your employer and do not trigger ShareAlike.
+- **Multi-host packages** under `packages/` use split licensing: adapted content (`skills/`, `persona.md`, Chinese descriptions) stays under CC BY-NC-SA 4.0, while original adapter code (`packages/opencode/src/`, `packages/pi/src/`, `packages/mcode/hooks/pm-hook.mjs`, `packages/mcode/scripts/install.mjs`) and build/pack tooling are MIT-licensed under `LICENSE-MIT` at the source repository root (the root DSH bundle remains under CC BY-NC-SA 4.0 via `LICENSE`; the root DSH npm tarball ships only CC content and `LICENSE`, not the adapter code); see [LICENSING.md](./LICENSING.md) and each package's `LICENSE.md`.
 
 ---
 

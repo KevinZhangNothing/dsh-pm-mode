@@ -28,6 +28,39 @@ jobs:
       - name: Check sync idempotence (offline check against committed sources)
         run: test ! -d scripts/__pycache__ && echo 'No __pycache__ generated'
 
+  hosts:
+    name: Build, test & pack multi-host adapters
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install PyYAML (used by frontmatter tests)
+        run: python -m pip install --quiet pyyaml
+      - name: Build multi-host packages deterministically
+        run: npm run build:hosts
+      - name: Verify build is up-to-date and deterministic
+        run: npm run build:hosts -- --check
+      - name: Validate host manifests, skills, links and licenses
+        run: npm run validate:hosts
+      - name: Run offline unit and contract tests
+        run: PYTHONDONTWRITEBYTECODE=1 npm run test:hosts
+      - name: Pack all release tarballs and verify SHA-256 checksums
+        run: |
+          npm run pack:release
+          cd release && sha256sum -c SHA256SUMS.txt
+      - name: Ensure no Python caches leaked into packages
+        run: |
+          if find packages scripts tests -name '__pycache__' -o -name '*.pyc' | grep -q .; then
+            echo "Found Python cache files" >&2
+            exit 1
+          fi
+          echo 'No Python cache files found'
+
   pack-check:
     name: Verify npm pack contents
     runs-on: ubuntu-latest
@@ -52,3 +85,73 @@ jobs:
             }
             console.log("npm pack verified:", files.length, "files, 101 SKILL.md, 0 pycache");
           '
+      - name: Build multi-host adapters for pack check
+        run: node scripts/build-hosts.mjs
+      - name: Verify adapter package pack contents
+        run: |
+          node --input-type=module <<'NODE'
+          import { execFileSync } from "node:child_process";
+          import path from "node:path";
+
+          const root = process.cwd();
+          const commonRequired = [
+            "package.json",
+            "README.md",
+            "persona.md",
+            "LICENSE.md",
+            "LICENSE-MIT",
+            "LICENSE-CC-BY-NC-SA-4.0",
+            "THIRD_PARTY_NOTICES.md",
+          ];
+          const hostRequired = {
+            opencode: ["src/index.mjs", "pm-manifest.json"],
+            pi: ["src/extension.ts", "src/core.mjs", "pm-manifest.json"],
+            mcode: [
+              "hooks/pm-hook.mjs",
+              "hooks/hooks.json",
+              "scripts/install.mjs",
+              ".minimax-plugin/plugin.json",
+              "icon.png",
+              ".pm-mode-package.json",
+            ],
+          };
+
+          for (const host of Object.keys(hostRequired)) {
+            const out = execFileSync("npm", ["pack", "--dry-run", "--json"], {
+              cwd: path.join(root, "packages", host),
+              encoding: "utf8",
+              maxBuffer: 64 * 1024 * 1024,
+            });
+            const data = JSON.parse(out);
+            const files = data[0].files.map((f) => f.path);
+            const skillRe = /^skills\/[^/]+\/SKILL\.md$/;
+            const skillMds = files.filter((f) => skillRe.test(f));
+            if (skillMds.length !== 101) {
+              throw new Error(
+                `${host}: expected 101 skills/*/SKILL.md in pack, ` +
+                  `got ${skillMds.length}`
+              );
+            }
+            const bad = files.filter(
+              (f) =>
+                f.startsWith("test/") ||
+                f.startsWith("e2e/") ||
+                f.includes("__pycache__") ||
+                f.endsWith(".pyc") ||
+                f.includes("node_modules")
+            );
+            if (bad.length > 0) {
+              const sample = bad.slice(0, 10).join(", ");
+              throw new Error(`${host}: forbidden files in pack: ${sample}`);
+            }
+            for (const req of [...commonRequired, ...hostRequired[host]]) {
+              if (!files.includes(req)) {
+                throw new Error(`${host}: missing required file: ${req}`);
+              }
+            }
+            if (host === "mcode" && files.includes("pm-manifest.json")) {
+              throw new Error("mcode: pm-manifest.json must not be packed");
+            }
+            console.log(`${host}: ${files.length} files, 101 SKILL.md OK`);
+          }
+          NODE

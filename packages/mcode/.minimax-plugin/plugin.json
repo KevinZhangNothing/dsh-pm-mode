@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "name": "pm-mode",
+  "displayName": "产品经理模式 PM Mode（Preview）",
+  "version": "0.1.0",
+  "description": "产品经理（PM）教练模式 Preview：24 个原生用户入口技能 + 按需读取的 77 个后台方法，在 MiniMax Code 会话中注入 PM 人设与技能索引（软隔离预览）。",
+  "author": "Kevin Zhang (https://github.com/KevinZhangNothing)",
+  "icon": "icon.png",
+  "category": "Productivity",
+  "exampleQueries": [
+    "帮我为客服团队共享收件箱重构写一份可评审的 PRD",
+    "我们有个新想法，帮我系统梳理需求探索与验证计划",
+    "这批候选需求太多，帮我选评分框架并排优先级"
+  ],
+  "apps": [],
+  "mcpServers": [],
+  "skills": [
+    "skills/competitive-research-snapshot/SKILL.md",
+    "skills/discovery-interview-prep/SKILL.md",
+    "skills/incoming-request-advisor/SKILL.md",
+    "skills/lifecycle-play-advisor/SKILL.md",
+    "skills/now-next-later-roadmap/SKILL.md",
+    "skills/opportunity-solution-tree/SKILL.md",
+    "skills/pm-discover/SKILL.md",
+    "skills/pm-leadership-transition/SKILL.md",
+    "skills/pm-plan-roadmap/SKILL.md",
+    "skills/pm-prioritize/SKILL.md",
+    "skills/pm-skills-navigator/SKILL.md",
+    "skills/pm-strategy/SKILL.md",
+    "skills/pm-write-prd/SKILL.md",
+    "skills/positioning-workshop/SKILL.md",
+    "skills/prd-development/SKILL.md",
+    "skills/prioritization-advisor/SKILL.md",
+    "skills/problem-framing-canvas/SKILL.md",
+    "skills/research-synthesis/SKILL.md",
+    "skills/roadmap-planning/SKILL.md",
+    "skills/stakeholder-engagement-advisor/SKILL.md",
+    "skills/swot-analysis/SKILL.md",
+    "skills/tam-sam-som-calculator/SKILL.md",
+    "skills/user-story/SKILL.md",
+    "skills/user-story-mapping-workshop/SKILL.md"
+  ],
+  "hooks": [
+    "hooks/hooks.json"
+  ]
+}

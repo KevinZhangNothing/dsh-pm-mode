@@ -1,0 +1,55 @@
+{
+  "name": "pm-mode-pi",
+  "version": "0.1.0",
+  "private": false,
+  "description": "PM Mode for Pi: 产品经理岗位模式扩展（pm-mode-pi），通过 /pm 进入，101 个改编自 Product-Manager-Skills 的方法技能（24 个用户入口 + 77 个后台方法）经专属 pm_skill 工具加载。",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "files": [
+    "src",
+    "skills",
+    "persona.md",
+    "pm-manifest.json",
+    "README.md",
+    "LICENSE.md",
+    "LICENSE-MIT",
+    "LICENSE-CC-BY-NC-SA-4.0",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "peerDependencies": {
+    "@earendil-works/pi-coding-agent": "*",
+    "typebox": "*"
+  },
+  "pi": {
+    "extensions": [
+      "./src/extension.ts"
+    ],
+    "skills": [],
+    "prompts": []
+  },
+  "keywords": [
+    "pi-package",
+    "pi-extension",
+    "product-manager",
+    "pm-mode",
+    "skills",
+    "prd",
+    "roadmap"
+  ],
+  "author": "Kevin Zhang (https://github.com/KevinZhangNothing)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevinZhangNothing/dsh-pm-mode.git",
+    "directory": "packages/pi"
+  },
+  "homepage": "https://github.com/KevinZhangNothing/dsh-pm-mode#readme",
+  "bugs": {
+    "url": "https://github.com/KevinZhangNothing/dsh-pm-mode/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "pm-mode-mcode",
+  "version": "0.1.0",
+  "private": false,
+  "description": "PM Mode for MiniMax Code（Preview）：产品经理教练模式，24 个原生入口技能 + 按需读取的 77 个后台方法，通过 Hook 注入人设（软隔离预览）。",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "files": [
+    ".minimax-plugin/plugin.json",
+    ".pm-mode-package.json",
+    "hooks",
+    "scripts/install.mjs",
+    "skills",
+    "icon.png",
+    "persona.md",
+    "README.md",
+    "LICENSE.md",
+    "LICENSE-MIT",
+    "LICENSE-CC-BY-NC-SA-4.0",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "minimax-code-plugin",
+    "product-manager",
+    "pm-mode",
+    "skills",
+    "prd",
+    "roadmap"
+  ],
+  "author": "Kevin Zhang (https://github.com/KevinZhangNothing)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KevinZhangNothing/dsh-pm-mode.git",
+    "directory": "packages/mcode"
+  },
+  "homepage": "https://github.com/KevinZhangNothing/dsh-pm-mode#readme",
+  "bugs": {
+    "url": "https://github.com/KevinZhangNothing/dsh-pm-mode/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

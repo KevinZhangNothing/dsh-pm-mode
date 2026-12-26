@@ -44,7 +44,11 @@
   },
   "scripts": {
     "sync": "python3 scripts/sync-skills.py",
-    "validate": "python3 scripts/validate.py"
+    "validate": "python3 scripts/validate.py",
+    "build:hosts": "node scripts/build-hosts.mjs",
+    "validate:hosts": "node scripts/validate-hosts.mjs",
+    "test:hosts": "node --test tests/*.test.mjs packages/*/test/*.test.mjs",
+    "pack:release": "node scripts/pack-release.mjs"
   },
   "author": "Kevin Zhang (https://github.com/KevinZhangNothing)",
   "keywords": [

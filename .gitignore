@@ -1,0 +1,31 @@
+node_modules/
+*.log
+.DS_Store
+**/.DS_Store
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.tgz
+*.tgz.sha256
+coverage/
+dist/
+.idea/
+.vscode/
+
+# Generated multi-host artifacts (produced by scripts/build-hosts.mjs)
+packages/*/skills/
+packages/*/persona.md
+packages/*/pm-manifest.json
+packages/mcode/icon.png
+packages/*/.pm-mode-package.json
+packages/*/LICENSE-MIT
+packages/*/LICENSE-CC-BY-NC-SA-4.0
+packages/*/LICENSE.md
+packages/*/THIRD_PARTY_NOTICES.md
+release/
+
+# Force-track this project .gitignore even when a user global excludes file ignores .gitignore
+!.gitignore

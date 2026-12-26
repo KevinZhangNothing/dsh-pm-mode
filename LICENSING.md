@@ -1,8 +1,8 @@
 # Licensing — Plain-Language Permissions
 
-Everything in this repository (every skill, template, example, and doc) is licensed under [CC BY-NC-SA 4.0](LICENSE). This page explains, in plain language, how that applies to the most common situations. It is written so you can cite it to a manager or a legal team.
+The product method content in this repository (every skill, template, example, adapted persona, and Chinese description, as well as the root `dsh-pm-mode` bundle and its bundled scripts) is licensed under [CC BY-NC-SA 4.0](LICENSE). The multi-host adapters and the newly added multi-host build/tooling code are licensed under the MIT License (see the boundary section below and `LICENSE-MIT` at the source repository root; each `pm-mode-*` package also ships its own `LICENSE-MIT`). This page explains, in plain language, how the CC BY-NC-SA 4.0 content license applies to the most common situations. It is written so you can cite it to a manager or a legal team.
 
-> This page states the author's intent as the copyright holder. The [LICENSE](LICENSE) text governs if the two ever differ, except where this page grants *additional* permission, which it does below.
+> This page states the author's intent as the copyright holder for the CC BY-NC-SA 4.0 content. The [LICENSE](LICENSE) text governs that content license if the two ever differ, except where this page grants *additional* permission, which it does below. The MIT-licensed code is governed by `LICENSE-MIT`.
 
 ---
 
@@ -42,6 +42,20 @@ If you share the skills or an adaptation outside your organization, credit **Dea
 ## Not sure?
 
 [Open an issue](https://github.com/deanpeters/Product-Manager-Skills/issues) and describe your use. If you're using these skills to get better at the craft and to help others do the same, the answer is almost certainly yes. For commercial uses (selling, bundling, paid training), ask first and get written permission.
+
+---
+
+## Code (MIT) vs. content (CC BY-NC-SA 4.0) boundary
+
+Multi-host packages (`packages/opencode/`, `packages/pi/`, `packages/mcode/`) use split licensing at the file and directory level instead of one license covering the whole package:
+
+| Scope | License | What you may do |
+|---|---|---|
+| Original root DSH bundle and its bundled scripts: the root `dsh-pm-mode` bundle, `cordis.patch.yml`, `scripts/sync-skills.py`, `scripts/curated_metadata.py`, `scripts/validate.py`, `scripts/validate-dsh.mjs`, and the root `skills/` / `locale/` / icon assets | **CC BY-NC-SA 4.0** (`LICENSE`, at the repository root; also shipped as `LICENSE-CC-BY-NC-SA-4.0` in each `pm-mode-*` package) | Internal use, modification, and redistribution are allowed; sharing an adaptation outside your organization requires crediting Dean Peters, noting what changed, and licensing it under CC BY-NC-SA 4.0; selling the skills themselves as a paid product, course, bootcamp, or consulting deliverable requires written permission |
+| Adapted content: every skill body under `skills/` in each package, `persona.md`, the Chinese descriptions in `pm-manifest.json` (OpenCode and Pi packages only), and editorial text generated from `src/persona/` | **CC BY-NC-SA 4.0** (see `LICENSE` at the repository root and each package's `LICENSE-CC-BY-NC-SA-4.0`) | Same CC BY-NC-SA 4.0 terms as above |
+| Multi-host adapter code and newly added multi-host tooling: adapters `packages/opencode/src/`, `packages/pi/src/`, `packages/mcode/hooks/pm-hook.mjs`, `packages/mcode/scripts/install.mjs` (shipped in the matching `pm-mode-*` packages and in the source repository), plus source-repository-only tooling `scripts/build-hosts.mjs`, `scripts/validate-hosts.mjs`, `scripts/pack-release.mjs` and tests (`tests/`, `packages/*/test/`) (source repository only). None of these ship in the root DSH tarball. | **MIT** (see `LICENSE-MIT` at the source repository root; each `pm-mode-*` package also ships its own `LICENSE-MIT` for its bundled adapter code) | Use, modify, redistribute, and include in commercial products freely, keeping the copyright and permission notice |
+
+Mixed packages keep the `"license": "SEE LICENSE IN LICENSE.md"` field in `package.json`, and each package's `LICENSE.md` indexes which files fall under which license. The root `dsh-pm-mode` npm tarball ships only the CC-licensed bundle and content (including `LICENSE` and the bundled original DSH scripts such as `scripts/sync-skills.py`, `scripts/curated_metadata.py`, `scripts/validate.py`, and `scripts/validate-dsh.mjs`); it does not include `LICENSE-MIT` or any MIT-licensed adapter/tooling code. The MIT-licensed multi-host adapter code lives in the source repository and is also distributed inside the matching `pm-mode-*` packages; the MIT-licensed build, validation, and packaging scripts (`scripts/build-hosts.mjs`, `scripts/validate-hosts.mjs`, `scripts/pack-release.mjs`) and tests live in the source repository only and are not shipped inside the `pm-mode-*` npm packages. None of the MIT-licensed code is shipped in the root DSH tarball. The MIT license covers only the original code in its table row and does not remove the NonCommercial or ShareAlike obligations that apply to the CC BY-NC-SA 4.0 content. Outputs you create with the skills (PRDs, analyses, roadmaps, etc.) still belong to you and do not trigger ShareAlike.
 
 ---
 
