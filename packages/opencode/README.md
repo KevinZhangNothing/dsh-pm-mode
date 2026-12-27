@@ -11,7 +11,7 @@ OpenCode V2 的「产品经理模式（PM Mode）」插件：为 OpenCode 注册
 本包中的 `skills/`（101 个技能目录）、`persona.md`、`pm-manifest.json` 与许可文件由仓库根 `scripts/build-hosts.mjs` 从单一事实源确定性生成，**不在 git 中提交**。
 
 - **源码克隆**：先在仓库根目录运行 `npm run build:hosts`（生成 `packages/opencode/` 下的 `skills/`、`persona.md`、`pm-manifest.json` 等），再加载 `packages/opencode` 目录。
-- **GitHub Release tarball**：`pm-mode-opencode-0.1.0.tgz` 已包含预构建的 `skills/` 与 `persona.md`，解压即用，无需再运行构建。
+- **GitHub Release tarball**：[pm-mode-opencode-0.1.0.tgz](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/pm-mode-opencode-0.1.0.tgz) 已包含预构建的 `skills/` 与 `persona.md`，解压即用，无需再运行构建（SHA-256 见 [`SHA256SUMS.txt`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/SHA256SUMS.txt)）。
 
 ## 为什么不用 OpenCode 全局 skill 注册表（重要设计决策）
 
@@ -41,6 +41,8 @@ OpenCode V2 的「产品经理模式（PM Mode）」插件：为 OpenCode 注册
 ## 安装
 
 ### 1. 已发布到 npm 后
+
+> 若 npm 尚未首次发布，请直接用下方「3. 从 GitHub Release tarball」（已上传，免构建）。
 
 ```bash
 opencode plugin add pm-mode-opencode
@@ -80,16 +82,19 @@ npm run build:hosts
 
 ### 3. 从 GitHub Release tarball
 
+下载已预构建的 Release 包并解压到独立目录（`tar -xzf` 默认在目标目录下生成 `package/` 子目录）：
+
 ```bash
-tar -xzf pm-mode-opencode-0.1.0.tgz
-# 解压得到 package/ 目录，可重命名为 pm-mode-opencode
+curl -fLO https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/pm-mode-opencode-0.1.0.tgz
+mkdir -p pm-mode-opencode-pkg && tar -xzf pm-mode-opencode-0.1.0.tgz -C pm-mode-opencode-pkg
+# 包根目录即 ./pm-mode-opencode-pkg/package（含 src/index.mjs、persona.md 与 skills/）
 ```
 
-把解压后的目录绝对路径写进 `opencode.json(c)` 的 `"plugins"`：
+把该 `package/` 目录的**绝对路径**写进 `opencode.json(c)` 的 `"plugins"`（也可把 `package/` 重命名为你习惯的目录名，再写重命名后的绝对路径）：
 
 ```json
 {
-  "plugins": ["/absolute/path/to/pm-mode-opencode"]
+  "plugins": ["/absolute/path/to/pm-mode-opencode-pkg/package"]
 }
 ```
 

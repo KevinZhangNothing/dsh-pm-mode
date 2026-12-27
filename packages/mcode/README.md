@@ -45,10 +45,13 @@ node packages/mcode/scripts/install.mjs --install --data-dir /path/to/mcode-data
 
 ### 从发布包安装（npm tarball / Release tarball）
 
-发布 tarball（`release/pm-mode-mcode-<version>.tgz`，校验和见 `release/SHA256SUMS.txt`，也可在包目录执行 `npm pack` 自行打包）已包含预构建的 `skills/`、`persona.md`、`icon.png`、`hooks/` 与 `scripts/install.mjs`，**自包含、无需再 build**：
+发布 tarball 已包含预构建的 `skills/`、`persona.md`、`icon.png`、`hooks/` 与 `scripts/install.mjs`，**自包含、无需再 build**。可直接从 GitHub Release 下载（也可下载 `release/` 本地打包同名文件，或在包目录执行 `npm pack` 自行打包；SHA-256 校验和见 [`SHA256SUMS.txt`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/SHA256SUMS.txt)）：
 
 ```bash
+# 从 GitHub Release 直接下载并安装（在任意临时目录执行均可）
+curl -fLO https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/pm-mode-mcode-0.1.0.tgz
 tar -xzf pm-mode-mcode-0.1.0.tgz
+node package/scripts/install.mjs --dry-run   # 先零写入预览（可选）
 node package/scripts/install.mjs --install
 node package/scripts/install.mjs --install --data-dir /path/to/mcode-data --dry-run
 ```

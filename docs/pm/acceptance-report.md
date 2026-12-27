@@ -78,10 +78,11 @@ CI `.github/workflows/test.yml` 包含 3 个 jobs（PyYAML 解析合法）：
 最终 `npm run pack:release` 后执行 `cd release && shasum -a 256 -c SHA256SUMS.txt`（4 个全部 `OK`），并做以下独立复验：
 
 - 4 个最终 tarball 成员与 SHA-256 实测：
-  - `dsh-pm-mode-0.1.0.tgz`：996,224 字节，sha256 `ca5e8504d77b5e903f67547bbbde221fa8868f885c1655c4eb4d8779c7f2b34e`，332 个文件、101 个 `SKILL.md`、仅 `LICENSE`（无 `LICENSE-MIT`），非技能文件全部来自根 `package.json` `files`；
-  - `pm-mode-opencode-0.1.0.tgz`：931,243 字节，sha256 `ced922dc28943d9faaf2c2967b6e6f4f87eb52722e244e4c1dd48a58aa591de2`，324 个文件；
-  - `pm-mode-pi-0.1.0.tgz`：932,519 字节，sha256 `bcd3e974bbd9d7795a88f4cb7569397b2f103ecb792ed1ee18640921717c21b0`，325 个文件；
-  - `pm-mode-mcode-0.1.0.tgz`：939,954 字节，sha256 `430720f10de99fb119011999d2cf39201224c168f5e2bc4829df5669d667682a`，328 个文件（不含 `pm-manifest.json`）。
+  - `dsh-pm-mode-0.1.0.tgz`：997,444 字节，sha256 `3ae9f5f0a96ccf5f063dab6dae77c69ea60268a3067e9f6db79a0afa07b9bf9f`，332 个文件、101 个 `SKILL.md`、仅 `LICENSE`（无 `LICENSE-MIT`），非技能文件全部来自根 `package.json` `files`；
+  - `pm-mode-opencode-0.1.0.tgz`：931,545 字节，sha256 `df67829205144db046263ad3c4509713a852bf5e37f66170764275406909d91b`，324 个文件；
+  - `pm-mode-pi-0.1.0.tgz`：933,068 字节，sha256 `1dd7c1c0ab2b8d25c07eb95d7259cfc523bb6e0de4107292b2f9f31fc888f86c`，325 个文件；
+  - `pm-mode-mcode-0.1.0.tgz`：940,114 字节，sha256 `a0ecba26d58e4fcf78fc5a85e050a3cd8d81415fcebf422448a04e54166caba0`，328 个文件（不含 `pm-manifest.json`）。
+  （注：补齐三包 `README.md` 内的 Release 下载直链与 `CHANGELOG.md` 说明后，已重新 `pack:release` 并刷新上传上述 5 个版本化附件，使 GitHub 下载到的包内文档与最新提交一致；DSH 运行时文件始终与 `HEAD` 零 diff。）
 - **解包后跑真实宿主 E2E**：将 OpenCode tarball 解包到临时布局（`build-hosts` 置为 no-op 桩，E2E 驱动指向解包目录）跑真实 OpenCode E2E：**8/8 场景 + 24/24 命令全 PASS**（`Mock requests: 35 total (unhandled=0)`）；Pi tarball 解包后跑 `e2e.mjs --skip-build --package-dir <解包目录>`：**9/9 steps PASS**（含 E3 分支恢复）。
 - **模拟 npm 安装后按裸包名加载**：临时 consumer 目录 `npm install --ignore-scripts --no-audit --no-fund` 同时安装三个新 adapter tarball（rc=0）后：
   - `createRequire`/`import` 按裸包名加载 `pm-mode-opencode` 并执行 `setup`：注册 1 个 `pm` primary agent、1 个工具、24 个命令，`skill.transform` 调用 0 次；
@@ -162,7 +163,7 @@ CI `.github/workflows/test.yml` 包含 3 个 jobs（PyYAML 解析合法）：
 
 - 在验证与审核阶段全程未做任何 git 写操作或外部发布；完成验收后，经 Kevin 在当前会话明确指令（「合入主分支push」「帮我把项目都完成」），协调者执行了：
   - 通过 `git-safe-commit -A` 提交 `main`（commit `12d7f75`，`remaining_changes: 0`，提交后用 `git ls-files` Python 断言 0 个生成物入库）并 `git push origin main` 成功（`git ls-remote` 回读远端 `refs/heads/main` 与本地一致；本 OpenCode 环境中该 push 未被本地策略拦截）；
-  - 向已有 GitHub Release [`v0.1.0`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/tag/v0.1.0) **仅新增** 5 个此前不存在的附件名（未加 `--clobber`，**未覆盖**原 `dsh-pm-mode.tgz` 与 `dsh-pm-mode.tgz.sha256`）：`dsh-pm-mode-0.1.0.tgz`、`pm-mode-opencode-0.1.0.tgz`、`pm-mode-pi-0.1.0.tgz`、`pm-mode-mcode-0.1.0.tgz`、`SHA256SUMS.txt`；release notes 在原正文后追加多宿主段落并注明构建 commit `12d7f75`。
+  - 向已有 GitHub Release [`v0.1.0`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/tag/v0.1.0) 上传了 5 个新命名的附件（**始终未触碰原 `dsh-pm-mode.tgz` 与 `dsh-pm-mode.tgz.sha256`**）：`dsh-pm-mode-0.1.0.tgz`、`pm-mode-opencode-0.1.0.tgz`、`pm-mode-pi-0.1.0.tgz`、`pm-mode-mcode-0.1.0.tgz`、`SHA256SUMS.txt`；补齐包内 README 下载链接后仅对这 5 个新增附件做 `--clobber` 覆盖刷新，release notes 注明对应构建 commit。
   - **公开匿名下载回读验证（无任何 GitHub 鉴权头）**：用 `urllib` 不带鉴权头从 `releases/download/v0.1.0/` 公开 URL 下载上述全部 5 个新附件，4 个 tarball 的 SHA-256 与 `SHA256SUMS.txt` **逐一匹配**；同时下载旧附件 `dsh-pm-mode.tgz` 核实仍为原字节数 `984,305` bytes，且与旧 `dsh-pm-mode.tgz.sha256`（`047d6e9274dd...`）自洽未变；另外用 `git diff 47e6204..12d7f75` 核实旧 tag `v0.1.0` 与当前 `main` 的 DSH 运行时文件（`cordis.patch.yml`、全部 `skills/` 等）零 diff，因此旧链接用户无功能差异。
   - **npm 未发布**（原因见 §6：`npm whoami` 返回 401 未登录）；未做任何外部消息发送。
 - 全程未修改用户的 `~/.config/opencode/opencode.json`、`~/.pi/agent/settings.json`、`~/.minimax/config.yaml` 或任何 `~/.dsh/profiles/*` 正式 profile（三方审核会话本身只读，MCode 审核员在本机已登录默认环境运行 `mcode exec` 只读审核，未安装/卸载本插件到 `~/.minimax/plugins`；MCode E2E 实测断言 `~/.minimax/plugins/pm-mode` 不存在且 `config.yaml` size/mtime 不变）。

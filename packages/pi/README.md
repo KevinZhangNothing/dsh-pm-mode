@@ -15,6 +15,8 @@ Pi agent 的「产品经理模式（PM Mode）」原生扩展包：通过 `/pm` 
 
 ### 从 npm 安装（发布后）
 
+> 若 npm 尚未首次发布，请直接用下方「从 GitHub Release tarball 安装」（已上传，免 build）。
+
 ```bash
 pi install npm:pm-mode-pi
 # 固定精确版本：
@@ -24,6 +26,23 @@ pi install npm:pm-mode-pi@0.1.0
 - 查看已安装：`pi list`
 - 升级扩展：`pi update --extensions`（或只更新本包：`pi update npm:pm-mode-pi`）
 - 卸载：`pi remove npm:pm-mode-pi`（`pi uninstall npm:pm-mode-pi` 等价）
+
+### 从 GitHub Release tarball 安装（已预构建，免 build）
+
+下载已包含 `skills/`、`persona.md` 与 `pm-manifest.json` 的 Release 包并解压到独立目录（无需克隆仓库或运行构建）：
+
+```bash
+curl -fLO https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/pm-mode-pi-0.1.0.tgz
+mkdir -p pm-mode-pi-pkg && tar -xzf pm-mode-pi-0.1.0.tgz -C pm-mode-pi-pkg
+
+# 安装其中 package/ 目录（绝对路径）：
+pi install /绝对路径/pm-mode-pi-pkg/package
+```
+
+- 包根目录是解压出来的 `package/`（内含 `pi` manifest、`src/extension.ts`、`skills/` 等），不要误指向外层目录。
+- Pi 对**本地路径包**是原地加载：请保留 `pm-mode-pi-pkg/` 目录位置，移动或删除后需重新 `pi install`。
+- 卸载用相同 source 字符串：`pi remove /绝对路径/pm-mode-pi-pkg/package`。
+- 完整性校验：下载 [`SHA256SUMS.txt`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/SHA256SUMS.txt) 后执行 `grep "pm-mode-pi-0.1.0.tgz" SHA256SUMS.txt | shasum -a 256 -c -`（输出 `pm-mode-pi-0.1.0.tgz: OK` 即通过；也可直接对比 `shasum -a 256 pm-mode-pi-0.1.0.tgz` 与文件内同名行的哈希）。
 
 ### 从源码 / 本地包安装
 
@@ -57,7 +76,8 @@ pi install /abs/path/to/dsh-pm-mode/packages/pi
 
 正确做法是：
 
-- 从 npm 安装 `npm:pm-mode-pi`（发布包根即 `packages/pi` 内容，含正确的 `pi` 清单）；或
+- 从 npm 安装 `npm:pm-mode-pi`（npm 发布后，发布包根即 `packages/pi` 内容，含正确的 `pi` 清单）；或
+- 下载 GitHub Release 的 `pm-mode-pi-0.1.0.tgz` 解包后安装其中的 `package/` 目录（已预构建，见上方对应小节）；或
 - 克隆仓库、`npm run build:hosts` 后，本地安装 `packages/pi` 目录。
 
 ## 使用

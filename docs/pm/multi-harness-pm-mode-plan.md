@@ -1,5 +1,7 @@
 # PM Mode 多宿主扩展方案：审核结论与修订版（v2）
 
+> **【历史方案原稿说明（2026-12-27 补注）】** 本文是实施**之前**经 DSH PM 模式审核的 v2 方案原稿（保留原文供决策追溯）。原稿中的 `context/host-research.md`、`context/proposal-v1.md`、`context/repo/*` 是**当时审核会话里的临时输入文件**，未提交进本仓库，读者无需寻找。实施 spike 与后续 Pi / MCode / DSH 三宿主独立审核后，若干机制已按真实证据调整（例如：OpenCode 不走 `ctx.skill.transform` 而用专属 `pm_skill` 工具；MCode Hook 改为**进入模式与 `SessionStart` 恢复/压缩时注入**、普通轮零注入避免上下文累积，而非每轮注入；状态不在 `SessionEnd` 删除而由 30 天惰性 GC 跳过当前会话清理；MCode **不生成/不分发** `pm-manifest.json`）。**最终落地机制、发布链接与验证证据请以 [acceptance-report.md](./acceptance-report.md)、[README.md](../../README.md) 与各包 README 为准。**
+
 > 交付方式：Context dump 输入 + Best guess 交付，不等待确认。  
 > 事实基准：`context/host-research.md`；审核对象：`context/proposal-v1.md`；仓库材料：`context/repo/*`。  
 > 标注约定：🔶 推断或假设，需要验证；🔵 待确认或待拍板；未标注的机制陈述以事实基准为准。  
