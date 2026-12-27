@@ -30,7 +30,7 @@
 
 - **npm 安装（包发布后）**：`opencode plugin add pm-mode-opencode`；卸载 `opencode plugin remove pm-mode-opencode`。
 - **源码安装**：克隆并运行 `npm run build:hosts` 后，在你的 `opencode.json(c)`（用户级或项目 `.opencode/opencode.json`）的 `"plugins"` 数组里加 `packages/opencode` 的**绝对路径**（注意：`opencode plugin add` 不接受本地路径参数）。
-- **Release tarball**：解包后得到含 `src/index.mjs` 与 `skills/` 的目录，把该目录绝对路径写进 `opencode.json` 的 `"plugins"`。
+- **Release tarball（已上传，直接下载无需构建）**：下载 [`pm-mode-opencode-0.1.0.tgz`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/pm-mode-opencode-0.1.0.tgz)（SHA-256 见 [`SHA256SUMS.txt`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/SHA256SUMS.txt)）。`tar -xzf` 默认解出 `package/` 目录（多个包请分别建目录解压），把其中 `package/`（含 `src/index.mjs` 与 `skills/`）的**绝对路径**写进 `opencode.json` 的 `"plugins"`。
 - **进入 / 退出**：在 agent 选择器选 `pm`（产品经理），或在任意会话运行 24 个入口命令之一（如 `/pm-write-prd`、`/pm-discover`）自动切入 `pm`。退出在 agent 选择器切回 `build`/`plan`（卸载插件前也请先把会话切回其他 agent）。
 - 完整说明见仓库 `packages/opencode/README.md`（GitHub 上浏览：`https://github.com/KevinZhangNothing/dsh-pm-mode/blob/main/packages/opencode/README.md`）。
 
@@ -38,13 +38,15 @@
 
 - **npm 安装（包发布后）**：`pi install npm:pm-mode-pi`；卸载 `pi remove npm:pm-mode-pi`。
 - **源码安装**：先 `npm run build:hosts`，再 `pi install /绝对路径/dsh-pm-mode/packages/pi`（Pi 本地包原地加载，卸载用同一 source 字符串 `pi remove ...`）。
+- **Release tarball（已上传，直接下载无需构建）**：下载 [`pm-mode-pi-0.1.0.tgz`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/pm-mode-pi-0.1.0.tgz)（SHA-256 见 [`SHA256SUMS.txt`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/SHA256SUMS.txt)），解压到独立目录后执行 `pi install /绝对路径/package`（`package/` 即 tar 解出的包根目录；本地路径包原地加载，请保留该目录位置）。
 - **重要误区**：不要直接对**本仓库根目录**运行 `pi install git:...` 或 `pi install <根目录>`——根 `package.json` 是 DSH bundle、没有 `pi` manifest，Pi 会回退扫描根 `skills/` 把 101 个技能注册成普通 Pi 技能。请安装 npm 包 `pm-mode-pi` 或子目录 `packages/pi`。
 - **进入 / 退出**：输入 `/pm` 进入；`/pm pm-write-prd 你的材料` 或 `/pm <1-24序号> <需求>` 一步运行入口；也可直接输入 `/<24个入口名>`（如 `/prd-development 直接出草稿`）。退出输入 `/pm off`。
 - 完整说明见仓库 `packages/pi/README.md`。
 
 #### MiniMax Code / MCode（`pm-mode-mcode` · Preview）
 
-- **安装（本地插件目录复制）**：
+- **Release tarball 直接安装（无需源码和构建）**：下载 [`pm-mode-mcode-0.1.0.tgz`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/pm-mode-mcode-0.1.0.tgz)，执行 `tar -xzf pm-mode-mcode-0.1.0.tgz && node package/scripts/install.mjs --install`（先加 `--dry-run` 可零写入预览）。
+- **安装（源码方式，本地插件目录复制）**：
   ```bash
   # 源码方式（Release tarball 方式则直接在解包目录里运行 scripts/install.mjs --install）
   npm run build:hosts
@@ -58,7 +60,8 @@
 - **卸载**：源码仓库内 `node packages/mcode/scripts/install.mjs --uninstall`；Release tarball 解包后 `node package/scripts/install.mjs --uninstall`（只删除经归属校验的本包目录）。
 - **Preview 限制与手动验收**：MCode 0.7.4 的 `mcode exec` 强制要求登录 MiniMax 账号，所以仓库自动化验证了插件注册、物化、启停与 Hook 协议，未在无凭证环境跑真实对话轮；请在已登录的 MCode 中按 `packages/mcode/README.md` 的 2 分钟手动验收清单确认效果。MCode 已知限制较多，若只需要原生 PM 工作台体验，优先推荐 DSH 或 OpenCode。
 
-> **本地下载 Release tarball 汇总**：运行 `npm run pack:release` 会在 `release/` 生成 4 个自包含 tarball（`dsh-pm-mode-<版本>.tgz`、`pm-mode-opencode-<版本>.tgz`、`pm-mode-pi-<版本>.tgz`、`pm-mode-mcode-<版本>.tgz`）和 `SHA256SUMS.txt`。其中 MCode tarball 解压后进入其 `package/` 目录运行 `node scripts/install.mjs --install` 即可直接安装（无需再构建）。
+> **GitHub Release 多宿主 tarball 已上传**：[`v0.1.0` Release 页面](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/tag/v0.1.0)已附带全部 4 个版本化自包含 tarball（`dsh-pm-mode-0.1.0.tgz`、`pm-mode-opencode-0.1.0.tgz`、`pm-mode-pi-0.1.0.tgz`、`pm-mode-mcode-0.1.0.tgz`）和 [`SHA256SUMS.txt`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/download/v0.1.0/SHA256SUMS.txt)，均**已预构建、下载解包即用**。npm 三个包尚未首次发布到 registry 前，可直接用这些 Release tarball 安装。
+> 本地重新生成：运行 `npm run pack:release` 会在 `release/` 生成同样的 4 个 tarball 与 `SHA256SUMS.txt`。
 
 ## 形态设计：为什么是「Agent 预设 + 内嵌 Skill」（DSH 原生形态）
 
@@ -233,7 +236,7 @@ node packages/mcode/e2e/e2e.mjs      # 真实 mcode plugin CLI 隔离 MINIMAX_DA
 
 **维护者发布流程（本仓库脚本不自动执行任何外部发布）**：
 1. `npm run build:hosts && npm run validate:hosts && npm run test:hosts && npm run pack:release`，并确认 `cd release && shasum -a 256 -c SHA256SUMS.txt` 全 OK。
-2. 若发布 npm（三个 `pm-mode-*` 包当前版本各自独立为 `0.1.0`）：**必须先运行过 `npm run build:hosts`**（包内无 `prepack` 生命周期脚本），再在**仓库根目录**执行 `npm publish packages/<host>`（或 `cd` 到**各自包目录**内执行 `npm publish`），不要对根目录执行非 DSH 发布。`pm-mode-*` 三个包名在首次发布前请先用 `npm view <name>` 确认仍可用。
+2. 若发布 npm（三个 `pm-mode-*` 包当前版本各自独立为 `0.1.0`）：**必须先运行过 `npm run build:hosts`**（包内无 `prepack` 生命周期脚本），然后在**仓库根目录**执行 **`npm publish ./packages/<host>`**（**`./` 不能省**——实测省略 `./` 写 `npm publish packages/opencode` 会被 npm 当成 GitHub `<user>/<repo>` 简写去请求 `packages/opencode.git` 报仓库不存在），或 `cd` 到**各自包目录**内执行 `npm publish`。不要对根目录执行非 DSH 发布。`pm-mode-*` 三个包名在首次发布前请先用 `npm view <name>` 确认仍可用。
 3. 发布 GitHub Release 时把 `release/` 下对应的 tarball 上传为附件；DSH 若继续沿用 README 中的固定资产名 `dsh-pm-mode.tgz` 下载链接，请把 `dsh-pm-mode-<版本>.tgz` 重命名/同时上传一份为 `dsh-pm-mode.tgz` 并同步更新 `README.md` 里的 Release 链接版本号。
 4. 单仓根目录**没有**启用 npm workspaces，`packages/*` 各自独立 `package.json` 与 `files`，互不捆绑版本号。
 

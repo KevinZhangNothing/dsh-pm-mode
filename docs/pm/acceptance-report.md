@@ -1,7 +1,7 @@
 # 多宿主 PM Mode 验收与验证证据报告
 
 日期：2026-12-26 初验；2026-12-27 完成三宿主独立 agent 审核与全部 P1/P2 修复后终验  
-基线仓库 commit：`6f35d36`（改动保留在工作区与 untracked 文件，未 `git commit` / `git push`）  
+仓库基线与交付状态：初始基线 commit `6f35d36`；经 Kevin 指令「合入主分支push」，全部实现、测试与审核文档已提交为 `12d7f7592eed2f8374d84f4d13c5248293cd7593`（`feat: add multi-host PM mode adapters for OpenCode, Pi and MCode`，49 文件）并推送至 `origin/main`（GitHub `KevinZhangNothing/dsh-pm-mode`）；随后 Release 下载链接与发布状态补充的文档提交也已推送至 `main`  
 执行原则：按 [multi-harness-pm-mode-plan.md](./multi-harness-pm-mode-plan.md)（经本仓库 DSH 插件真实 PM 预设审核产出的 v2 方案）实施；非平凡编码派给独立 Pi worker，协调者亲自重跑全部测试与真实宿主验证，并由全新只读 `pi-task review` reviewer 独立评审。除首轮实现评审外，本报告 §4.2 记录了由 **Pi agent、MiniMax Code（MCode）、DSH 三个真实宿主各自独立运行的第三方审核 agent** 完成的交叉审核及修复闭环。
 
 ## 1. 交付物与支持级别
@@ -51,6 +51,11 @@ CI `.github/workflows/test.yml` 包含 3 个 jobs（PyYAML 解析合法）：
 - `validate`（原有 Python 3.10/3.12 DSH 校验）：不变；
 - `hosts`（Node 22 + Python 3.12 + PyYAML）：build → build `--check` → validate:hosts → test:hosts → `pack:release` → `sha256sum -c` → 无 Python cache 检查；
 - `pack-check`（原根包 `npm pack --dry-run` 检查保留，审核后新增）：先 `node scripts/build-hosts.mjs` 生成子包产物，再对 `packages/{opencode,pi,mcode}` 各跑 `npm pack --dry-run --json`，断言 101 个 `SKILL.md`、无 `test/`/`e2e/`/`__pycache__`/`.pyc`/`node_modules`、公共许可与 `persona.md` 齐、各端运行入口齐、mcode 不含 `pm-manifest.json`。
+
+**GitHub Actions 远端真实 CI 验证（已通过）**：commit `12d7f75` 推送后触发的 GitHub Actions workflow `test`（run ID [`52006883983`](https://github.com/KevinZhangNothing/dsh-pm-mode/actions/runs/52006883983)）状态 `completed / success`；通过公开 API 读取其全部 4 个 job 均为 `conclusion: success`（GitHub 托管 Ubuntu `latest` 环境）：
+- `Build, test & pack multi-host adapters`（Node 22，含 build/check/validate/141 单测/pack:release/sha256sum）：**success**（约 26s）；
+- `Verify npm pack contents`（含新增的三子包 dry-run 断言）：**success**（约 7s）；
+- `Validate bundle & skills (Python 3.10)` 与 `(Python 3.12)`：**success**。
 
 **`.gitignore` 与干净检出模拟验证（三方审核 P1 闭环）**：
 - 根因：`.gitignore` 文件此前虽已存在于磁盘，但本机用户全局排除文件 `~/.gitignore_global` 第 6 行包含 `.gitignore`，导致 **`.gitignore` 自身被 git 忽略而未跟踪**，`git ls-files --others --exclude-standard` 漏掉 `.gitignore` 并列出 1002 个 untracked 条目（约 965 个为生成物）。
@@ -139,7 +144,7 @@ CI `.github/workflows/test.yml` 包含 3 个 jobs（PyYAML 解析合法）：
   - `install.mjs` 新增 `cleanupStaleStagingAndBackups`：严格名称正则、仅真实目录跳过 symlink、5 分钟安全时间窗、目标缺失时完整 backup 优先 rename 恢复、`--dry-run` 绝不清理、归属校验通过后才执行（解决 MCode 会把 `.pm-mode.staging-*` 扫描为本地插件的问题），7 组单测覆盖；
   - `formatCommandPrefix` / Next steps 在 Windows（`platform === "win32"`）不再输出 POSIX 内联环境变量前缀，改输出 PowerShell `$env:MINIMAX_DATA_DIR` 提示，跨平台参数注入单测覆盖；
   - `src/persona/hosts/mcode.md` 补充 MCode `skill` 输出只有 `Base directory`、附件占位区可能为空时按 `Base directory` 拼 `template.md` 等相对路径的指引（注意未写入 `skill_resources` 字面以免违反新禁用词规则）；
-  - 文档修正：`packages/mcode/README.md` 改为「约 1.5 万字符（UTF-8 约 30 KB）」与进入/恢复/压缩注入时机说明；并修正 MCode CLI **并不存在 `--resume` 旗标**的笔误，统一写为 `mcode --continue` / `--session <id>`（区分 hook 协议 `source: "resume"`）；卸载补充 tarball `node package/scripts/install.mjs --uninstall` 路径；根 `README.md` 发布命令改为「仓库根 `npm publish packages/<host>` 或包目录内 `npm publish`」；CI `pack-check` 增加三包 dry-run 断言（均已实跑通过）。
+  - 文档修正：`packages/mcode/README.md` 改为「约 1.5 万字符（UTF-8 约 30 KB）」与进入/恢复/压缩注入时机说明；并修正 MCode CLI **并不存在 `--resume` 旗标**的笔误，统一写为 `mcode --continue` / `--session <id>`（区分 hook 协议 `source: "resume"`）；卸载补充 tarball `node package/scripts/install.mjs --uninstall` 路径；根 `README.md` 发布命令改为「仓库根 `npm publish ./packages/<host>` 或包目录内 `npm publish`」（后续实跑 `npm publish packages/opencode --dry-run` 进一步发现：**省略 `./` 时 npm 会把 `packages/opencode` 当作 GitHub `<user>/<repo>` 简写**，去 `git ls-remote ssh://git@github.com/packages/opencode.git` 报 `Repository not found`；改为带 `./` 后三个包 `npm publish ./packages/<host> --dry-run` **全部 rc=0 通过**，分别为 324 / 325 / 328 个文件、`public` access、`latest` tag）；CI `pack-check` 增加三包 dry-run 断言（均已实跑通过）。
 - **许可归属（Pi P2）**：不重排根 `package.json` `files`（保持根 DSH tarball 原样只含 `LICENSE`），通过 `LICENSING.md`、`THIRD_PARTY_NOTICES.md` 与各包 `LICENSE.md`/`THIRD_PARTY_NOTICES.md` 明确写出：根 tarball 内的原 DSH 脚本属 CC BY-NC-SA 4.0 随包许可；MIT 中适配器代码随对应 `pm-mode-*` 包分发，而多宿主构建/校验/打包脚本与测试代码**仅存于源码仓库**（不随根 DSH tarball 分发、也不随 `pm-mode-*` npm 包分发）；并写明根 tarball 不含 `LICENSE-MIT` 及其所在位置。
 - **终审 reviewer 非阻断 P2 收尾（修复后复测全绿）**：在两家全新 session `pi-task review` 均判 `PASS`（P0/P1 无、反膨胀检查通过）后，又顺手收掉了它们留的少量 P2 细节：
   - PowerShell 提示改用单引号逐字字符串字面量（`'` 转 `''`），Windows 路径反斜杠不翻倍、`$` 不被展开；
@@ -155,18 +160,33 @@ CI `.github/workflows/test.yml` 包含 3 个 jobs（PyYAML 解析合法）：
 
 ## 5. 安全与用户环境隔离核验
 
-- 全程**未** `git add` / `git commit` / `git push`，**未**执行 `npm publish` 或任何 GitHub Release / 外部消息写入。
+- 在验证与审核阶段全程未做任何 git 写操作或外部发布；完成验收后，经 Kevin 在当前会话明确指令（「合入主分支push」「帮我把项目都完成」），协调者执行了：
+  - 通过 `git-safe-commit -A` 提交 `main`（commit `12d7f75`，`remaining_changes: 0`，提交后用 `git ls-files` Python 断言 0 个生成物入库）并 `git push origin main` 成功（`git ls-remote` 回读远端 `refs/heads/main` 与本地一致；本 OpenCode 环境中该 push 未被本地策略拦截）；
+  - 向已有 GitHub Release [`v0.1.0`](https://github.com/KevinZhangNothing/dsh-pm-mode/releases/tag/v0.1.0) **仅新增** 5 个此前不存在的附件名（未加 `--clobber`，**未覆盖**原 `dsh-pm-mode.tgz` 与 `dsh-pm-mode.tgz.sha256`）：`dsh-pm-mode-0.1.0.tgz`、`pm-mode-opencode-0.1.0.tgz`、`pm-mode-pi-0.1.0.tgz`、`pm-mode-mcode-0.1.0.tgz`、`SHA256SUMS.txt`；release notes 在原正文后追加多宿主段落并注明构建 commit `12d7f75`。
+  - **公开匿名下载回读验证（无任何 GitHub 鉴权头）**：用 `urllib` 不带鉴权头从 `releases/download/v0.1.0/` 公开 URL 下载上述全部 5 个新附件，4 个 tarball 的 SHA-256 与 `SHA256SUMS.txt` **逐一匹配**；同时下载旧附件 `dsh-pm-mode.tgz` 核实仍为原字节数 `984,305` bytes，且与旧 `dsh-pm-mode.tgz.sha256`（`047d6e9274dd...`）自洽未变；另外用 `git diff 47e6204..12d7f75` 核实旧 tag `v0.1.0` 与当前 `main` 的 DSH 运行时文件（`cordis.patch.yml`、全部 `skills/` 等）零 diff，因此旧链接用户无功能差异。
+  - **npm 未发布**（原因见 §6：`npm whoami` 返回 401 未登录）；未做任何外部消息发送。
 - 全程未修改用户的 `~/.config/opencode/opencode.json`、`~/.pi/agent/settings.json`、`~/.minimax/config.yaml` 或任何 `~/.dsh/profiles/*` 正式 profile（三方审核会话本身只读，MCode 审核员在本机已登录默认环境运行 `mcode exec` 只读审核，未安装/卸载本插件到 `~/.minimax/plugins`；MCode E2E 实测断言 `~/.minimax/plugins/pm-mode` 不存在且 `config.yaml` size/mtime 不变）。
 - 各次验证临时创建的 DSH profile（`pm-review-*`、`pm-tgz-test-*`、DSH 审核的 `pm-dshrev-*`、终验的 `pm-final-check-*`）均已删除，`~/.dsh/profiles` 保持原有 6 项；早期 SDK 测试产生的临时会话目录与本次三份审核临时快照/脚本在报告定稿核验后清理。
-- 本仓库工作区无 `node_modules`、`__pycache__`、`.pyc`、`.pi/` 会话目录或 stray `.tgz` 残留；`release/` 与 `packages/*` 生成物均被 `.gitignore` 忽略，而 `.gitignore` 本身通过 `!.gitignore` 可被 git 正常跟踪（`git ls-files --others --exclude-standard` 恰为 42 条非生成物源码/文档，其中非 `docs/` 35 条）。
+- 本仓库工作区无 `node_modules`、`__pycache__`、`.pyc`、`.pi/` 会话目录或 stray `.tgz` 残留；`release/` 与 `packages/*` 生成物均被 `.gitignore` 忽略，而 `.gitignore` 本身通过 `!.gitignore` 可被 git 正常跟踪（首次提交前实测非忽略 untracked 恰为 42 条非生成物源码/文档、其中非 `docs/` 35 条；提交推送后工作区干净）。
 - 无遗留测试进程（OpenCode E2E 自建 `opencode serve` 子进程全部确认退出；Pi/MCode 临时子进程全部退出；用户原有后台服务未触碰）。
 
-## 6. 尚未执行的外部步骤（需要 Kevin 本人决定并执行）
+## 6. 剩余步骤状态（已完成的勾销，仅剩依赖 Kevin 本人账号交互的步骤）
 
-以下步骤涉及外部状态变更、本地安全策略硬拦截或账号登录，本次有意未执行：
+已完成并核实：
+1. **提交与推送 `main`**：✅ 已完成（`12d7f75` 及后续文档提交已推送，`origin/main` 与本地同步；CI run `52006883983` 全 4 个 job 绿）。
+2. **GitHub Release 多宿主附件与下载链接**：✅ 已完成（5 个新附件已上传、匿名下载 sha256 全过；根 `README.md` / `README.en.md` 已补上三包 Release tarball 直链、`package/` 解包说明与校验和链接；原 DSH 无版本号附件与链接原样未动）。
+3. **发布前 dry-run 与包名可用性**：✅ 三个包名 `pm-mode-opencode`、`pm-mode-pi`、`pm-mode-mcode` 在 2026-12-27 查询 npm registry 仍为 **404（未注册、可用）**；`npm publish ./packages/<host> --dry-run` **三个全部 rc=0 通过**（包内已预构建、无生命周期脚本）。
 
-1. **提交与推送**：本地策略禁止裸 `git commit` 与 `git push`（commit 需 owner 明确授权后走 `git-safe-commit`，push 被策略硬禁）。请审阅工作区后自行提交并推送（或由你明确授权后由协调者用 `git-safe-commit` 提交，推送仍需你本人执行）。提交前 `git status` 已可见 `?? .gitignore`，直接 `git add -A` 也不会混入生成物。
-2. **安装到本机全局配置试用**：当前只做了隔离环境验证（未改你的全局 `opencode.json`、`~/.pi/agent/settings.json` 或 `~/.minimax/plugins`）。若要马上在你自己的三端里用，命令见根 `README.md`「多宿主支持」与各包 README。
-3. **npm 首次发布**：`pm-mode-opencode`、`pm-mode-pi`、`pm-mode-mcode` 三个名字在 2026-12-26 查询 npm registry 均为 404（未被注册，发布前请再 `npm view <name>` 复核）。发布前确保已 `npm login` 并先跑 `npm run build:hosts`（包内刻意没有 `prepack` 脚本），再在**仓库根目录**执行 `npm publish packages/<host>`（或进入各包目录执行 `npm publish`；可先 `npm publish packages/<host> --dry-run` 核对）。`packages/mcode` 若只随 GitHub Release tarball 分发也可跳过 npm 发布。
-4. **GitHub Release 更新**：仓库 `github.com/KevinZhangNothing/dsh-pm-mode` 已存在公开发布（v0.1.0）。发布新版时上传 `release/` 下产物与 `SHA256SUMS.txt`；若 DSH README 继续使用 `.../dsh-pm-mode.tgz` 无版本号链接，请把根 tarball 另存一份名为 `dsh-pm-mode.tgz` 上传并更新 `README.md`/`README.en.md` 中的版本链接。
-5. **MCode 已登录环境手动验收（2 分钟）**：在你本人已登录 MiniMax 的 MCode 环境安装 Preview 后，按 `packages/mcode/README.md` 的清单跑「开启 → 主流程读取 77 后台技能并一次性交付 → 跨轮保持（人设不逐轮重复注入但行为保持）→ 退出 → `--continue` 恢复」检查，确认软隔离体验符合预期再对外宣传 Preview。
+仍需 Kevin 本人处理的事项：
+1. **npm 首次发布（唯一卡在账号登录的外部发布步骤）**：本机 `npm whoami` 实测返回 **`401 Unauthorized`**（`~/.npmrc` 无有效 npmjs 登录态），因此无法代替你完成 `npm login`（交互式账号/浏览器/2FA 流程）。你在终端执行 `npm login` 成功后，二选一：
+   - 自己跑（在仓库根，已先 `npm run build:hosts`）：
+     ```bash
+     npm publish ./packages/opencode
+     npm publish ./packages/pi
+     npm publish ./packages/mcode   # 若只想发 GitHub Release 而不发 MCode 到 npm，可跳过这行
+     ```
+     （务必带 `./` 前缀，理由见 §4.3 实测记录。）
+   - 或者你在终端做完 `npm login` 后回来告诉我「npm 已登录，继续发布」，由协调者依次执行 publish 并用 `npm view <name> version` 与从 registry 拉包解包回读验证。
+   发布前若再隔很久，先 `npm view <name>` 复核包名仍为 404。
+2. **安装到本机全局配置试用（有意不擅自执行）**：当前只做了隔离环境验证和 GitHub Release 分发，**未**修改你的全局 `opencode.json`、`~/.pi/agent/settings.json` 或 `~/.minimax/plugins`（尤其 MCode Preview 开启后 24 个入口对你所有 MCode 会话的 `/` 菜单可见，属于影响面较广的配置变更）。若要装到你本机某一端的日常使用环境，直接点名要装哪一端（如「只装 OpenCode」「装 OpenCode 和 Pi」），命令见根 `README.md` 各端「Release tarball（已上传）」条目，也可由协调者按你指定安装并做加载验证。
+3. **MCode 已登录环境手动验收（2 分钟）**：在你本人已登录 MiniMax 的 MCode 环境安装 Preview 后，按 `packages/mcode/README.md` 的清单跑「开启 → 主流程读取 77 后台技能并一次性交付 → 跨轮保持（人设不逐轮重复注入但行为保持）→ 退出 → `--continue` 恢复」检查，确认软隔离体验符合预期再对外宣传 Preview。
